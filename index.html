@@ -1,0 +1,2897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#4A0E0E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Pratap Fashion</title>
+<style>
+:root {
+  --maroon: #6B1A1A;
+  --maroon-dark: #4A0E0E;
+  --maroon-light: #8B2E2E;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-pale: #F5E9C8;
+  --cream: #FBF6EC;
+  --cream-dark: #F0E6CC;
+  --text-dark: #1A0A0A;
+  --text-mid: #4A2020;
+  --text-light: #8B5E5E;
+  --white: #FFFFFF;
+  --border: #D4A843;
+  --shadow: 0 4px 20px rgba(107,26,26,0.18);
+  --shadow-lg: 0 8px 40px rgba(107,26,26,0.28);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { font-family: 'Georgia', serif; background: var(--cream); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+
+/* HEADER */
+.header {
+  background: linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon) 55%, var(--maroon-light) 100%);
+  padding: 12px 14px 10px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.45);
+}
+.header-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.logo-circle {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 50%; border: 2px solid var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: 0 0 0 3px rgba(201,168,76,0.28);
+  font-family: 'Georgia', serif; font-size: 18px; font-weight: bold;
+  color: var(--maroon-dark); letter-spacing: -1px;
+}
+.brand-info { flex: 1; min-width: 0; }
+.brand-name { font-size: 19px; color: var(--gold-light); letter-spacing: 0.5px; line-height: 1.1; font-style: italic; }
+.brand-name span { color: var(--gold); font-style: normal; font-size: 21px; }
+.brand-sub { font-size: 9px; color: rgba(228,195,120,0.75); letter-spacing: 2.5px; text-transform: uppercase; margin-top: 2px; font-family: sans-serif; }
+.header-contact { font-size: 10px; color: rgba(228,195,120,0.7); font-family: sans-serif; line-height: 1.6; text-align: right; flex-shrink: 0; }
+.header-contact strong { color: var(--gold-light); display: block; font-size: 11px; }
+
+/* SEARCH */
+.search-wrap { position: relative; }
+.search-input {
+  width: 100%; padding: 9px 38px 9px 15px;
+  border-radius: 22px; border: 1.5px solid var(--gold);
+  background: rgba(255,255,255,0.11); color: var(--white);
+  font-size: 14px; font-family: sans-serif; outline: none; transition: all 0.2s;
+}
+.search-input::placeholder { color: rgba(228,195,120,0.55); }
+.search-input:focus { background: rgba(255,255,255,0.17); border-color: var(--gold-light); }
+.search-icon { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 15px; pointer-events: none; }
+
+/* NAV TABS */
+.nav-tabs { display: flex; background: var(--maroon-dark); overflow-x: auto; scrollbar-width: none; border-bottom: 2px solid var(--gold); }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+  padding: 9px 16px; font-size: 11px; font-family: sans-serif; letter-spacing: 1px;
+  text-transform: uppercase; color: rgba(228,195,120,0.55); background: none; border: none;
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+  border-bottom: 3px solid transparent; margin-bottom: -2px; flex-shrink: 0;
+}
+.nav-tab.active { color: var(--gold-light); border-bottom-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+/* MAIN */
+.main { padding: 0 0 80px; min-height: calc(100vh - 150px); }
+.view { display: none; }
+.view.active { display: block; }
+
+/* FIRM INFO BANNER */
+.firm-banner {
+  background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 100%);
+  margin: 10px 12px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--gold);
+  padding: 14px 16px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.firm-logo {
+  width: 54px; height: 54px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%; border: 2px solid var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Georgia', serif; font-size: 20px; font-weight: bold;
+  color: var(--maroon-dark); letter-spacing: -1px;
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.25);
+}
+.firm-details { flex: 1; min-width: 0; }
+.firm-title { font-size: 17px; color: var(--gold-light); font-style: italic; margin-bottom: 2px; }
+.firm-title span { color: var(--gold); font-style: normal; }
+.firm-tagline { font-size: 9px; color: rgba(228,195,120,0.7); letter-spacing: 2px; text-transform: uppercase; font-family: sans-serif; margin-bottom: 8px; }
+.firm-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.firm-info-row { font-family: sans-serif; font-size: 10.5px; color: rgba(228,195,120,0.8); display: flex; align-items: flex-start; gap: 4px; line-height: 1.4; }
+.firm-info-row .lbl { color: rgba(228,195,120,0.5); font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; margin-top: 1px; }
+.firm-divider { border: none; border-top: 1px solid rgba(201,168,76,0.25); margin: 8px 0; }
+.firm-address { font-family: sans-serif; font-size: 10px; color: rgba(228,195,120,0.65); line-height: 1.5; }
+
+/* ORNAMENT */
+.ornament { text-align: center; color: var(--gold); font-size: 12px; letter-spacing: 4px; margin: 10px 0 8px; opacity: 0.55; }
+
+/* SECTION HEADER */
+.section-header { display: flex; align-items: center; justify-content: space-between; margin: 0 12px 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.section-title { font-size: 15px; color: var(--maroon); font-style: italic; letter-spacing: 0.5px; }
+.section-title::before { content: '✦ '; color: var(--gold); font-size: 11px; font-style: normal; }
+
+/* BUTTONS */
+.btn {
+  padding: 8px 16px; border-radius: 22px; border: 1.5px solid;
+  cursor: pointer; font-size: 12px; font-family: sans-serif; letter-spacing: 0.5px;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 5px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-color: var(--gold); color: var(--maroon-dark); font-weight: 700; }
+.btn-primary:active { transform: scale(0.97); }
+.btn-outline { background: transparent; border-color: var(--maroon); color: var(--maroon); }
+.btn-outline:active { background: var(--maroon); color: var(--white); }
+.btn-sm { padding: 5px 11px; font-size: 11px; }
+.btn-danger { background: #c0392b; border-color: #c0392b; color: white; }
+
+/* CATEGORY TABS (filter by category) */
+.filter-row-with-menu { display: flex; align-items: center; gap: 8px; margin: 0 12px 10px; }
+.filter-bar { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; }
+.filter-bar::-webkit-scrollbar { display: none; }
+.filter-chip {
+  padding: 5px 13px; border-radius: 18px; border: 1px solid var(--border);
+  background: var(--white); font-size: 11px; font-family: sans-serif; cursor: pointer;
+  white-space: nowrap; color: var(--text-mid); transition: all 0.2s; flex-shrink: 0;
+}
+.filter-chip.active { background: var(--maroon); border-color: var(--maroon); color: var(--white); }
+
+/* HAMBURGER MENU */
+.hamburger-btn {
+  flex-shrink: 0; width: 38px; height: 34px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border); background: var(--white); color: var(--maroon);
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hamburger-btn.has-active { background: var(--maroon); border-color: var(--maroon); color: var(--gold-light); }
+.hamburger-btn.has-active::after {
+  content: ''; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px;
+  border-radius: 50%; background: #e53935; border: 2px solid var(--cream);
+}
+
+/* COMBINED FILTER PANEL */
+.combined-filter-panel { display: none; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); margin: 0 12px 12px; padding: 14px; }
+.combined-filter-panel.open { display: block; }
+.filter-panel-title { font-size: 11px; font-family: sans-serif; text-transform: uppercase; letter-spacing: 1px; color: var(--maroon); margin-bottom: 10px; font-weight: 700; }
+.filter-color-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.filter-color-swatch { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15); cursor: pointer; position: relative; }
+.filter-color-swatch.selected { border-color: var(--maroon); box-shadow: 0 0 0 2px var(--gold); }
+.filter-color-swatch.selected::after { content: '✓'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; text-shadow: 0 0 3px rgba(0,0,0,0.6); }
+.filter-stock-options { display: flex; gap: 8px; flex-wrap: wrap; }
+.stock-opt.active { background: var(--maroon); border-color: var(--maroon); color: var(--white); }
+.filter-price-row { display: flex; gap: 8px; align-items: center; }
+.filter-price-row input { flex: 1; }
+.filter-panel-actions { display: flex; gap: 8px; }
+
+/* PRODUCT GRID */
+.product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px; }
+.product-card {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--cream-dark); overflow: hidden;
+  box-shadow: 0 2px 8px rgba(107,26,26,0.07);
+  cursor: pointer; transition: all 0.2s;
+}
+.product-card:active { transform: scale(0.97); }
+
+.card-img-wrap { width: 100%; aspect-ratio: 3/4; background: var(--gold-pale); overflow: hidden; }
+.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-img-placeholder {
+  width: 100%; height: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  color: var(--gold); opacity: 0.45; font-size: 32px;
+}
+.card-img-placeholder span { font-size: 10px; font-family: sans-serif; color: var(--text-light); }
+
+.card-body { padding: 8px 10px 10px; border-top: 1px solid var(--cream-dark); }
+.card-design-no { font-size: 11px; font-weight: 700; color: var(--maroon); font-family: sans-serif; letter-spacing: 0.5px; margin-bottom: 2px; }
+.card-item-name { font-size: 10px; color: var(--text-light); font-family: sans-serif; margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.card-price { font-size: 13px; color: var(--maroon); font-family: sans-serif; font-weight: 700; }
+.card-set-breakdown { font-size: 9px; color: var(--text-light); font-family: sans-serif; line-height: 1.4; margin-bottom: 2px; }
+.card-qty { font-size: 10px; font-family: sans-serif; font-weight: 600; padding: 2px 7px; border-radius: 10px; display: flex; align-items: center; gap: 4px; }
+.qty-ok { background: #e8f5e9; color: #2e7d32; }
+.qty-low { background: #fff3e0; color: #bf360c; }
+.qty-out { background: #ffebee; color: #c62828; }
+.stock-dot { width: 7px; height: 7px; border-radius: 50%; background: #e53935; flex-shrink: 0; box-shadow: 0 0 0 2px rgba(229,57,53,0.25); animation: pulse-dot 1.6s infinite; }
+@keyframes pulse-dot { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+.card-colors { display: flex; gap: 3px; margin-top: 5px; flex-wrap: wrap; }
+.color-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.18); }
+
+/* EMPTY STATE */
+.empty-state { text-align: center; padding: 40px 24px; color: var(--text-light); font-family: sans-serif; }
+.empty-state .icon { font-size: 44px; margin-bottom: 10px; opacity: 0.38; }
+.empty-state p { font-size: 13px; margin-bottom: 14px; }
+
+/* MODALS */
+.modal-overlay { display: none; position: fixed; inset: 0; z-index: 200; background: rgba(0,0,0,0.88); overflow-y: auto; padding: 16px 0 30px; }
+.modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+.modal { background: var(--cream); border-radius: 18px 18px 14px 14px; width: calc(100% - 20px); max-width: 500px; box-shadow: var(--shadow-lg); overflow: hidden; margin: auto; }
+.modal-header { background: linear-gradient(135deg, var(--maroon-dark), var(--maroon)); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.modal-title { font-size: 15px; color: var(--gold-light); font-style: italic; }
+.modal-close { background: rgba(255,255,255,0.14); border: none; color: var(--gold); width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+.modal-body { padding: 16px; }
+
+/* DETAIL */
+.detail-imgs { display: flex; gap: 7px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 3px; scrollbar-width: none; }
+.detail-imgs::-webkit-scrollbar { display: none; }
+.detail-img-item { flex-shrink: 0; height: 200px; width: 150px; border-radius: 10px; object-fit: cover; border: 2px solid var(--border); cursor: zoom-in; }
+.detail-img-single { width: 100%; max-height: 55vh; object-fit: contain; border-radius: 10px; background: var(--gold-pale); margin-bottom: 14px; cursor: zoom-in; }
+.detail-img-placeholder { width: 100%; height: 200px; background: var(--gold-pale); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 56px; color: var(--gold); opacity: 0.4; margin-bottom: 14px; }
+.detail-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--cream-dark); font-family: sans-serif; font-size: 13px; }
+.detail-row:last-child { border-bottom: none; }
+.detail-label { color: var(--text-light); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; padding-top: 1px; }
+.detail-value { color: var(--text-dark); font-weight: 600; text-align: right; max-width: 62%; }
+.price-block { background: var(--gold-pale); border-radius: var(--radius-sm); padding: 11px 13px; margin: 10px 0; border: 1px solid var(--border); }
+.price-row { display: flex; justify-content: space-between; font-family: sans-serif; font-size: 13px; margin-bottom: 5px; }
+.price-row:last-child { margin-bottom: 0; }
+.price-lbl { color: var(--text-mid); }
+.price-val { color: var(--maroon); font-weight: 700; font-size: 15px; }
+.colors-section { margin: 10px 0; font-family: sans-serif; }
+.colors-lbl { font-size: 10px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; }
+.colors-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.color-swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15); }
+.color-name { font-size: 9px; color: var(--text-light); text-align: center; max-width: 38px; word-break: break-word; }
+.modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.modal-actions .btn { flex: 1; justify-content: center; min-width: 80px; }
+
+/* FORM */
+.form-section { margin-bottom: 18px; }
+.form-section-title { font-size: 11px; font-family: sans-serif; text-transform: uppercase; letter-spacing: 1.5px; color: var(--maroon); margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+.form-group { margin-bottom: 12px; }
+.form-label { display: block; font-size: 10px; font-family: sans-serif; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.form-label .req { color: var(--maroon); }
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 9px 13px;
+  border: 1.5px solid var(--cream-dark); border-radius: var(--radius-sm);
+  background: var(--white); font-size: 14px; font-family: sans-serif;
+  color: var(--text-dark); outline: none; transition: border-color 0.2s;
+  appearance: none; -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(107,26,26,0.09); }
+.form-textarea { resize: vertical; min-height: 72px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; }
+
+/* CATEGORY SELECT CARDS */
+.cat-select-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.cat-select-card {
+  padding: 8px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--white); font-size: 12px; font-family: sans-serif; cursor: pointer;
+  color: var(--text-mid); transition: all 0.15s;
+}
+.cat-select-card.selected { background: var(--maroon); border-color: var(--maroon); color: white; font-weight: 700; }
+.cat-manage-link { font-size: 11px; font-family: sans-serif; color: var(--maroon); text-decoration: underline; cursor: pointer; margin-top: 6px; display: inline-block; }
+
+/* CATEGORY MANAGER */
+.field-def-row {
+  display: flex; gap: 7px; align-items: center; margin-bottom: 8px;
+  background: var(--cream-dark); padding: 8px 10px; border-radius: var(--radius-sm);
+}
+.field-def-row select, .field-def-row input { flex: 1; }
+.field-def-remove { background: var(--maroon); color: white; border: none; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 13px; flex-shrink: 0; display:flex;align-items:center;justify-content:center; }
+.cat-list-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; background: var(--white); border: 1px solid var(--cream-dark);
+  border-radius: var(--radius-sm); margin-bottom: 8px;
+}
+.cat-list-name { font-family: sans-serif; font-size: 13px; font-weight: 700; color: var(--maroon); }
+.cat-list-fields { font-family: sans-serif; font-size: 10px; color: var(--text-light); margin-top: 2px; }
+
+/* IMAGE UPLOAD */
+.img-upload-area { border: 2px dashed var(--border); border-radius: var(--radius); padding: 20px; text-align: center; background: var(--gold-pale); cursor: pointer; position: relative; }
+.img-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.img-upload-icon { font-size: 30px; color: var(--gold); margin-bottom: 6px; }
+.img-upload-text { font-size: 12px; color: var(--text-mid); font-family: sans-serif; }
+.img-preview { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.img-preview-item { position: relative; width: 66px; height: 66px; border-radius: 8px; overflow: hidden; border: 2px solid var(--border); }
+.img-preview-item img { width: 100%; height: 100%; object-fit: cover; }
+.img-remove { position: absolute; top: 2px; right: 2px; background: var(--maroon); color: white; border: none; width: 17px; height: 17px; border-radius: 50%; cursor: pointer; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+
+/* COLOR TAGS */
+.color-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.color-tag { display: flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 14px; background: var(--cream-dark); border: 1px solid var(--border); font-size: 11px; font-family: sans-serif; }
+.color-tag .swatch { width: 13px; height: 13px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); }
+.color-tag .remove { background: none; border: none; color: var(--text-light); cursor: pointer; font-size: 14px; padding: 0 0 0 3px; line-height: 1; }
+.color-add-row { display: flex; gap: 7px; align-items: center; }
+.color-add-row input[type="color"] { width: 38px; height: 34px; padding: 2px; border: 1.5px solid var(--cream-dark); border-radius: var(--radius-sm); cursor: pointer; background: var(--white); }
+
+/* TOAST */
+.toast { position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); background: var(--maroon-dark); color: var(--gold-light); padding: 9px 20px; border-radius: 22px; font-size: 13px; font-family: sans-serif; box-shadow: var(--shadow); z-index: 300; opacity: 0; transition: opacity 0.3s; pointer-events: none; white-space: nowrap; border: 1px solid var(--gold); max-width: 90vw; overflow: hidden; text-overflow: ellipsis; }
+.toast.show { opacity: 1; }
+
+/* FAB */
+.fab { position: fixed; bottom: 22px; right: 18px; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon), var(--maroon-light)); border: 2px solid var(--gold); box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 90; color: var(--gold-light); font-size: 26px; transition: all 0.2s; }
+.fab:active { transform: scale(0.94); }
+
+.form-pad { padding: 14px 12px; }
+
+@media (min-width: 400px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* APP GATE (password before opening) */
+.app-gate {
+  position: fixed; inset: 0; z-index: 2000;
+  background: linear-gradient(160deg, var(--maroon-dark) 0%, var(--maroon) 55%, var(--maroon-light) 100%);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.app-gate.hidden { display: none; }
+.gate-card { width: 100%; max-width: 340px; text-align: center; }
+.gate-logo {
+  width: 66px; height: 66px; margin: 0 auto 14px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 50%; border: 2px solid var(--gold-light);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Georgia', serif; font-size: 24px; font-weight: bold;
+  color: var(--maroon-dark); letter-spacing: -1px;
+  box-shadow: 0 0 0 4px rgba(201,168,76,0.28);
+}
+.gate-brand { font-size: 22px; color: var(--gold-light); font-style: italic; margin-bottom: 2px; }
+.gate-brand span { color: var(--gold); font-style: normal; font-size: 24px; }
+.gate-sub { font-family: sans-serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(228,195,120,0.7); margin-bottom: 22px; }
+.gate-lock { font-size: 13px; font-family: sans-serif; color: rgba(228,195,120,0.85); margin-bottom: 12px; }
+.gate-card input { width: 100%; padding: 12px 15px; border-radius: 22px; border: 1.5px solid var(--gold); background: rgba(255,255,255,0.11); color: var(--white); font-size: 15px; font-family: sans-serif; outline: none; text-align: center; letter-spacing: 2px; margin-bottom: 12px; }
+.gate-card input::placeholder { color: rgba(228,195,120,0.45); letter-spacing: normal; }
+.gate-card .btn { width: 100%; justify-content: center; padding: 11px; }
+.gate-err { color: #ff8a80; font-family: sans-serif; font-size: 12px; margin-top: 10px; min-height: 16px; }
+
+/* COLOR FILTER CHIPS (name + swatch, multi-select) */
+.filter-color-chip { display: flex; align-items: center; gap: 6px; padding: 5px 11px 5px 6px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--white); cursor: pointer; font-family: sans-serif; font-size: 11.5px; color: var(--text-mid); transition: all 0.15s; }
+.filter-color-chip .dot { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,0.18); flex-shrink: 0; }
+.filter-color-chip.selected { background: var(--maroon); border-color: var(--maroon); color: var(--white); font-weight: 700; }
+.filter-color-chip.selected .dot { box-shadow: 0 0 0 2px var(--gold); }
+
+/* SET STOCK BREAKDOWN */
+.card-set-breakdown { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.set-pill { font-size: 9px; font-family: sans-serif; font-weight: 600; padding: 2px 7px; border-radius: 9px; background: var(--cream-dark); color: var(--text-mid); }
+
+/* FULLSCREEN ZOOM VIEWER */
+.zoom-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 999; overflow: hidden; touch-action: none; }
+.zoom-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.zoom-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.zoom-controls { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 1001; }
+.zoom-btn { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3); color: white; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.zoom-close { position: fixed; top: 18px; right: 18px; background: rgba(255,255,255,0.2); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1001; }
+.zoom-hint { position: fixed; top: 18px; left: 18px; color: rgba(255,255,255,0.6); font-family: sans-serif; font-size: 11px; z-index: 1001; }
+
+/* FIELD DEF CHECKBOX ROW */
+.field-def-row { flex-wrap: wrap; }
+.field-def-toggles { display: flex; gap: 10px; width: 100%; font-family: sans-serif; font-size: 10.5px; color: var(--text-mid); }
+.field-def-toggles label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+
+/* SET STOCK FORM */
+.set-stock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.sale-mode-row { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+.sale-mode-chip { padding: 7px 13px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--white); font-size: 12px; font-family: sans-serif; cursor: pointer; color: var(--text-mid); }
+.sale-mode-chip.selected { background: var(--maroon); border-color: var(--maroon); color: white; font-weight: 700; }
+
+/* ROLE BADGE + GUEST MODE */
+.role-badge { display: inline-flex; align-items: center; gap: 5px; font-family: sans-serif; font-size: 10.5px; font-weight: 700; padding: 4px 11px; border-radius: 12px; cursor: pointer; letter-spacing: 0.3px; }
+.role-badge.admin { background: rgba(201,168,76,0.22); color: var(--gold); border: 1px solid var(--gold); }
+.role-badge.guest { background: rgba(255,255,255,0.15); color: var(--cream); border: 1px solid rgba(255,255,255,0.4); }
+body.guest-mode .admin-only { display: none !important; }
+
+/* SET LOW STOCK PILL STATES */
+.set-pill.low { background: #fff3e0; color: #e65100; }
+.set-pill.out { background: #ffebee; color: #c62828; }
+
+/* STATS BAR (admin) */
+.stats-bar { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat-box { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.stat-box .num { font-size: 20px; font-weight: 800; color: var(--maroon); font-family: 'Georgia', serif; }
+.stat-box .lbl { font-size: 10px; color: var(--text-light); font-family: sans-serif; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* SHARE / REPORT UI */
+.report-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.report-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; font-family: sans-serif; font-size: 12px; }
+.report-row .r-main { font-weight: 700; color: var(--text-dark); }
+.report-row .r-sub { font-size: 10.5px; color: var(--text-light); }
+.report-row .r-amt { font-weight: 800; color: var(--maroon); font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<!-- APP GATE: password required before app opens -->
+<div class="app-gate" id="appGate">
+  <div class="gate-card">
+    <div class="gate-logo">PF</div>
+    <div class="gate-brand"><span>Pratap</span> Fashion</div>
+    <div class="gate-sub">Wholesale Catalogue</div>
+
+    <div id="gateRoleStep">
+      <div class="gate-lock">Choose how you'd like to continue</div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:10px" onclick="showAdminLogin()">👑 Admin Login</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;border-color:var(--gold);color:var(--gold-light)" onclick="enterAsGuest()">Continue as Guest</button>
+      <div style="font-family:sans-serif;font-size:10.5px;color:rgba(228,195,120,0.65);margin-top:16px;line-height:1.6">
+        Guests can view the catalogue, use filters, and download PDFs.<br>Only Admin can add, edit, sell or manage items.
+      </div>
+    </div>
+
+    <div id="gatePwdStep" style="display:none">
+      <div class="gate-lock">🔒 Enter admin password</div>
+      <input id="gate_pwd_input" type="password" placeholder="Password" autocomplete="off" inputmode="numeric">
+      <button class="btn btn-primary" onclick="unlockApp()">✦ Unlock</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px" onclick="showRoleStep()">← Back</button>
+      <div class="gate-err" id="gateErr"></div>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="logo-circle">PF</div>
+    <div class="brand-info">
+      <div class="brand-name"><span>Pratap</span> Fashion</div>
+      <div class="brand-sub">GSTIN: 27AKZPR4971L1ZX</div>
+    </div>
+    <div class="header-contact">
+      <strong>Kalu Singh</strong>
+      7770091410<br>
+      <span style="font-size:9px;opacity:0.65">Virar (West)</span>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="search" placeholder="Search design no. or colour…" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+  <div style="display:flex;justify-content:flex-end;padding:0 14px 8px">
+    <span id="roleBadge" class="role-badge" onclick="switchUser()"></span>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="switchView('catalogue')">✦ Catalogue</button>
+  <button class="nav-tab admin-only" onclick="requestAccess('add-product')">+ Add Item</button>
+  <button class="nav-tab admin-only" onclick="requestAccess('bulk-add')">📥 Bulk Add</button>
+  <button class="nav-tab admin-only" onclick="requestAccess('manage-categories')">⚙ Categories</button>
+  <button class="nav-tab admin-only" onclick="requestAccess('reports')">📊 Reports</button>
+  <button class="nav-tab admin-only" onclick="requestAccess('archived')">📦 Archived</button>
+</div>
+
+<!-- VIEWS -->
+<div class="main">
+
+  <!-- CATALOGUE -->
+  <div class="view active" id="view-catalogue">
+
+    <!-- FIRM INFO BANNER -->
+    <div class="firm-banner">
+      <div class="firm-logo">PF</div>
+      <div class="firm-details">
+        <div class="firm-title"><span>Pratap</span> Fashion</div>
+        <div class="firm-tagline">GSTIN: 27AKZPR4971L1ZX</div>
+        <div class="firm-info-grid">
+          <div class="firm-info-row"><span class="lbl">Owner</span>&nbsp;Pratap Singh Rathore</div>
+          <div class="firm-info-row"><span class="lbl">Ph</span>&nbsp;09870183369</div>
+          <div class="firm-info-row"><span class="lbl">Mgr</span>&nbsp;Kalu Singh Rathore</div>
+          <div class="firm-info-row"><span class="lbl">Ph</span>&nbsp;7770091410</div>
+        </div>
+        <hr class="firm-divider">
+        <div class="firm-address">206, Bhaskhar Complex-A, Virat Nagar, Mayekar Wadi, Platform No.1, Virar (West), Dist. Palghar – 401 303</div>
+      </div>
+    </div>
+
+    <div class="ornament">— ✦ Royal Collection ✦ —</div>
+
+    <div class="admin-only" style="display:flex;gap:8px;padding:0 12px;margin-bottom:10px">
+      <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="requestAccess(exportBackup)">⬇ Backup Data</button>
+      <label class="btn btn-outline btn-sm" style="flex:1;justify-content:center;position:relative;overflow:hidden;cursor:pointer">
+        ⬆ Restore Backup
+        <input type="file" accept="application/json" id="restoreInput" onchange="handleRestoreClick(this)" style="position:absolute;inset:0;opacity:0;cursor:pointer">
+      </label>
+    </div>
+    <div class="admin-only" style="display:flex;gap:8px;padding:0 12px;margin-bottom:10px">
+      <button class="btn btn-primary btn-sm" id="installAppBtn" style="flex:1;justify-content:center;display:none" onclick="installApp()">📲 Install App on this Device</button>
+    </div>
+
+    <div class="filter-row-with-menu">
+      <div class="filter-bar" id="filterBar"></div>
+      <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleCombinedFilterPanel()">☰</button>
+    </div>
+
+    <!-- COMBINED FILTER PANEL -->
+    <div class="combined-filter-panel" id="combinedFilterPanel">
+      <div class="filter-panel-title">🎨 Filter by Colour</div>
+      <div class="filter-color-grid" id="filterColorGrid"></div>
+
+      <div class="filter-panel-title" style="margin-top:14px">₹ Filter by Price Range</div>
+      <div class="filter-price-row">
+        <input class="form-input" id="filterPriceMin" type="number" placeholder="Min">
+        <span style="font-family:sans-serif;color:var(--text-light)">to</span>
+        <input class="form-input" id="filterPriceMax" type="number" placeholder="Max">
+      </div>
+
+      <div class="filter-panel-title" style="margin-top:14px">📦 Filter by Stock Status</div>
+      <div class="filter-stock-options">
+        <button class="filter-chip stock-opt" id="stockOptAll" onclick="setStockFilter('all')">All</button>
+        <button class="filter-chip stock-opt" id="stockOptIn" onclick="setStockFilter('in')">In Stock</button>
+        <button class="filter-chip stock-opt" id="stockOptLow" onclick="setStockFilter('low')">Low Stock</button>
+        <button class="filter-chip stock-opt" id="stockOptOut" onclick="setStockFilter('out')">Out of Stock</button>
+      </div>
+
+      <div class="filter-panel-actions" style="margin-top:14px">
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="clearAllFilters()">Clear All</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="applyFilters()">Apply Filters</button>
+      </div>
+
+      <div class="filter-panel-actions" style="margin-top:8px">
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="downloadFilteredPDF()">⬇ Download Filtered Images (PDF)</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="icon">🏮</div>
+      <p>No items found. Tap + to add your first item.</p>
+      <button class="btn btn-primary" onclick="requestAccess('add-product')">+ Add Item</button>
+    </div>
+
+    <div class="ornament" style="margin-top:24px">— ✦ Pratap Fashion ✦ —</div>
+    <div style="text-align:center;font-family:sans-serif;font-size:10px;color:var(--text-light);line-height:1.7;margin-top:4px;padding-bottom:10px">
+      Pratap Singh Rathore &nbsp;·&nbsp; 09870183369<br>
+      Kalu Singh Rathore &nbsp;·&nbsp; 7770091410<br>
+      206, Bhaskhar Complex-A, Virat Nagar, Mayekar Wadi, Platform No.1<br>
+      Virar (West), Dist. Palghar – 401 303<br>
+      GSTIN: 27AKZPR4971L1ZX
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT -->
+  <div class="view" id="view-add-product">
+    <div class="form-pad">
+      <div class="section-header" style="margin:0 0 14px">
+        <div class="section-title" id="formTitle">Add New Item</div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📸 Photos</div>
+        <div class="img-upload-area" id="imgUploadArea">
+          <input type="file" id="imgInput" multiple accept="image/*" onchange="handleImgUpload(this)">
+          <div class="img-upload-icon">📷</div>
+          <div class="img-upload-text">Tap to add photos &nbsp;·&nbsp; Multiple allowed</div>
+        </div>
+        <div class="img-preview" id="imgPreview"></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">🏷️ Category</div>
+        <div class="form-group">
+          <label class="form-label">Select Category <span class="req">*</span></label>
+          <div class="cat-select-grid" id="catSelectGrid"></div>
+          <span class="cat-manage-link admin-only" onclick="requestAccess('manage-categories')">+ Manage / Add New Category</span>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📋 Basic Details</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Design No. <span class="req">*</span></label>
+            <input class="form-input" id="f_design" placeholder="e.g. PF-001" autocomplete="off">
+          </div>
+          <div class="form-group" id="stockFieldNormal">
+            <label class="form-label">Quantity (pcs) <span class="req">*</span></label>
+            <input class="form-input" id="f_stock" type="number" placeholder="0" min="0">
+          </div>
+        </div>
+        <div class="form-group" id="stockFieldSet" style="display:none">
+          <label class="form-label">Set Stock — kept separately so turban-only / shawl-only / set sales all work</label>
+          <div class="set-stock-row">
+            <div>
+              <label class="form-label">Turban Stock (pcs)</label>
+              <input class="form-input" id="f_turbanStock" type="number" placeholder="0" min="0">
+            </div>
+            <div>
+              <label class="form-label">Shawl Stock (pcs)</label>
+              <input class="form-input" id="f_shawlStock" type="number" placeholder="0" min="0">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Item Name / Description</label>
+          <input class="form-input" id="f_name" placeholder="e.g. Banarasi Silk Safa">
+        </div>
+        <div class="form-group" id="alertFieldNormal">
+          <label class="form-label">Low Stock Alert Below</label>
+          <input class="form-input" id="f_alert" type="number" placeholder="5" value="5">
+        </div>
+        <div class="form-group" id="alertFieldSet" style="display:none">
+          <label class="form-label">Low Stock Alert — set separately for each</label>
+          <div class="set-stock-row">
+            <div>
+              <label class="form-label">Turban Alert Below</label>
+              <input class="form-input" id="f_alertTurban" type="number" placeholder="5" value="5">
+            </div>
+            <div>
+              <label class="form-label">Shawl Alert Below</label>
+              <input class="form-input" id="f_alertShawl" type="number" placeholder="5" value="5">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CATEGORY-SPECIFIC FIELDS -->
+      <div class="form-section" id="dynamicFieldsSection" style="display:none">
+        <div class="form-section-title">✦ <span id="dynamicFieldsCatName">Category</span> Details</div>
+        <div id="dynamicFieldsContainer"></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">🎨 Available Colours</div>
+        <div class="color-tags" id="colorTagsContainer"></div>
+        <div class="color-add-row">
+          <input type="color" id="colorPicker" value="#8B2E2E">
+          <input class="form-input" id="colorName" placeholder="Colour name e.g. Royal Red" style="flex:1">
+          <button class="btn btn-outline btn-sm" onclick="addColorTag()">+ Add</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📝 Notes</div>
+        <textarea class="form-textarea" id="f_notes" placeholder="Any special notes…"></textarea>
+      </div>
+
+      <div style="display:flex;gap:9px;margin-bottom:16px">
+        <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveProduct()">✦ Save Item</button>
+        <button class="btn btn-outline" onclick="clearForm()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGE CATEGORIES -->
+  <div class="view" id="view-manage-categories">
+    <div class="form-pad">
+      <div class="section-header" style="margin:0 0 14px">
+        <div class="section-title">Manage Categories</div>
+      </div>
+
+      <div class="stats-bar" id="dashboardStats"></div>
+
+      <div class="form-section">
+        <div class="form-section-title">Your Categories</div>
+        <div id="categoryListContainer"></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title" id="categoryFormTitle">+ Add New Category</div>
+        <div class="form-group">
+          <label class="form-label">Category Name <span class="req">*</span></label>
+          <input class="form-input" id="nc_name" placeholder="e.g. Mojari, Mala, Dupatta…">
+        </div>
+        <div class="form-group" style="font-family:sans-serif;font-size:12.5px;color:var(--text-mid);display:flex;align-items:center;gap:7px">
+          <input type="checkbox" id="nc_isSet" style="width:16px;height:16px">
+          <label for="nc_isSet" style="cursor:pointer">This is a <strong>Turban + Shawl Set</strong> — track turban &amp; shawl stock separately, so either can be sold on its own or as a set</label>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Custom Fields for this Category</label>
+          <div id="nc_fieldsContainer"></div>
+          <button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="addFieldDefRow()">+ Add Field</button>
+        </div>
+        <div style="display:flex;gap:9px;margin-top:10px">
+          <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="saveCategory()"><span id="nc_saveBtnLabel">✦ Save Category</span></button>
+          <button class="btn btn-outline" id="nc_cancelEditBtn" style="display:none" onclick="cancelEditCategory()">Cancel</button>
+        </div>
+      </div>
+
+      <div style="font-family:sans-serif;font-size:11px;color:var(--text-light);line-height:1.6;background:var(--cream-dark);padding:10px 12px;border-radius:var(--radius-sm);margin-top:6px">
+        💡 Tip: Add fields like "Sole Type" for Mojari, "Bead Type" for Mala, or "Width" for Shawl. Each category remembers its own fields, and a "Price" field is always included automatically.
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK ADD -->
+  <div class="view" id="view-bulk-add">
+    <div class="form-pad">
+      <div class="section-header" style="margin:0 0 14px">
+        <div class="section-title">Bulk Add Items</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category <span class="req">*</span></label>
+        <select class="form-select" id="bulk_category" onchange="onBulkCategoryChange()"></select>
+      </div>
+      <div style="font-family:sans-serif;font-size:11.5px;color:var(--text-light);margin-bottom:12px;line-height:1.6;background:var(--cream-dark);padding:9px 11px;border-radius:var(--radius-sm)">
+        💡 Pick a category, then fill a row per design. Set categories get separate Turban / Shawl price &amp; stock fields; other categories get a single price. Cost fields are optional but power the profit &amp; margin report.
+      </div>
+      <div id="bulkTableContainer"></div>
+      <div style="display:flex;gap:9px;margin:4px 0 16px">
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="addBulkRow(1)">+ Add Row</button>
+        <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="addBulkRow(10)">+ Add 10 Rows</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:20px" onclick="saveBulkRows()">✦ Save All Items</button>
+    </div>
+  </div>
+
+  <!-- REPORTS -->
+  <div class="view" id="view-reports">
+    <div class="form-pad">
+      <div class="section-header" style="margin:0 0 14px">
+        <div class="section-title">Sales Report</div>
+      </div>
+
+      <div class="stats-bar" id="reportStats"></div>
+
+      <div class="form-section">
+        <div class="form-section-title">Filter Sales</div>
+        <div class="report-filters">
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Customer</label>
+            <select class="form-select" id="rep_customer" onchange="renderSalesReport()"></select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">Product (Design No.)</label>
+            <select class="form-select" id="rep_product" onchange="renderSalesReport()"></select>
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">From Date</label>
+            <input class="form-input" id="rep_from" type="date" onchange="renderSalesReport()">
+          </div>
+          <div class="form-group" style="margin:0">
+            <label class="form-label">To Date</label>
+            <input class="form-input" id="rep_to" type="date" onchange="renderSalesReport()">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center" onclick="clearReportFilters()">✕ Clear Filters</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center" onclick="downloadSalesReportPDF()">⬇ Download Report PDF</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">Sales <span id="rep_count" style="color:var(--text-light);font-weight:400"></span></div>
+        <div id="reportList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHIVED (fabric out of stock) -->
+  <div class="view" id="view-archived">
+    <div class="form-pad">
+      <div class="section-header" style="margin:0 0 6px">
+        <div class="section-title">📦 Archived Items</div>
+      </div>
+      <div style="font-family:sans-serif;font-size:11.5px;color:var(--text-light);margin-bottom:14px;line-height:1.5">
+        Items moved here because their fabric ran out. They're hidden from the main catalogue so customers won't see unavailable designs. Once fabric is restocked, tap <strong>Unarchive</strong> to bring an item back.
+      </div>
+      <div id="archivedList"></div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FAB -->
+<div class="fab admin-only" onclick="requestAccess('add-product')">+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Product Detail -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="detailTitle">Item Detail</div>
+      <button class="modal-close" onclick="closeModal('detailModal')">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<!-- Sale Modal -->
+<div class="modal-overlay" id="saleModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Record Sale</div>
+      <button class="modal-close" onclick="closeModal('saleModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Item <span class="req">*</span></label>
+        <select class="form-select" id="s_product" onchange="onSaleProductChange()"></select>
+      </div>
+      <div class="form-group" id="saleSetModeGroup" style="display:none">
+        <label class="form-label">What is being sold?</label>
+        <div class="sale-mode-row">
+          <div class="sale-mode-chip" id="saleMode_turban" onclick="setSaleMode('turban')">Turban only</div>
+          <div class="sale-mode-chip" id="saleMode_shawl" onclick="setSaleMode('shawl')">Shawl only</div>
+          <div class="sale-mode-chip" id="saleMode_both" onclick="setSaleMode('both')">Both (Set)</div>
+        </div>
+        <div style="font-family:sans-serif;font-size:10.5px;color:var(--text-light)" id="saleModeStockNote"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Qty Sold <span class="req">*</span></label>
+          <input class="form-input" id="s_qty" type="number" min="1" placeholder="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Sale Price (₹) <span class="req">*</span></label>
+          <input class="form-input" id="s_price" type="number" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Colour</label>
+          <input class="form-input" id="s_color" placeholder="Optional">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" id="s_date" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Customer</label>
+        <input class="form-input" id="s_customer" placeholder="Optional">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <input class="form-input" id="s_notes" placeholder="Optional">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="recordSale()">✦ Save Sale</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Qty Modal -->
+<div class="modal-overlay" id="addQtyModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Add Quantity / New Batch</div>
+      <button class="modal-close" onclick="closeModal('addQtyModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Item</label>
+        <div id="aqItemName" style="font-family:sans-serif;font-size:14px;font-weight:600;color:var(--maroon);padding:8px 0"></div>
+      </div>
+      <div class="form-row" id="aqNormalRow">
+        <div class="form-group">
+          <label class="form-label">Qty to Add <span class="req">*</span></label>
+          <input class="form-input" id="aq_qty" type="number" placeholder="0" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date Received</label>
+          <input class="form-input" id="aq_date" type="date">
+        </div>
+      </div>
+      <div class="form-group" id="aqSetRow" style="display:none">
+        <label class="form-label">Qty to Add</label>
+        <div class="set-stock-row">
+          <div>
+            <label class="form-label">Turban Qty</label>
+            <input class="form-input" id="aq_turbanQty" type="number" placeholder="0" min="0">
+          </div>
+          <div>
+            <label class="form-label">Shawl Qty</label>
+            <input class="form-input" id="aq_shawlQty" type="number" placeholder="0" min="0">
+          </div>
+        </div>
+        <label class="form-label" style="margin-top:8px">Date Received</label>
+        <input class="form-input" id="aq_date_set" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Batch / Source Notes</label>
+        <input class="form-input" id="aq_notes" placeholder="e.g. Jaipur batch, Supplier…">
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px" onclick="addQty()">✦ Add to Stock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const APP_PASSWORD = '7770091410';
+let userRole = 'guest'; // 'admin' | 'guest'
+
+// ===== APP GATE (choose Admin or Guest before the app opens) =====
+(function initAppGate() {
+  const unlocked = sessionStorage.getItem('pf_unlocked') === '1';
+  const savedRole = sessionStorage.getItem('pf_role');
+  if (unlocked && savedRole) {
+    userRole = savedRole;
+    document.getElementById('appGate').classList.add('hidden');
+  }
+})();
+function showAdminLogin() {
+  document.getElementById('gateRoleStep').style.display = 'none';
+  document.getElementById('gatePwdStep').style.display = 'block';
+  setTimeout(() => document.getElementById('gate_pwd_input').focus(), 100);
+}
+function showRoleStep() {
+  document.getElementById('gatePwdStep').style.display = 'none';
+  document.getElementById('gateRoleStep').style.display = 'block';
+  document.getElementById('gateErr').textContent = '';
+  document.getElementById('gate_pwd_input').value = '';
+}
+function enterAsGuest() {
+  sessionStorage.setItem('pf_unlocked', '1');
+  sessionStorage.setItem('pf_role', 'guest');
+  userRole = 'guest';
+  document.getElementById('appGate').classList.add('hidden');
+  applyRoleUI();
+}
+function unlockApp() {
+  const val = document.getElementById('gate_pwd_input').value;
+  if (val === APP_PASSWORD) {
+    sessionStorage.setItem('pf_unlocked', '1');
+    sessionStorage.setItem('pf_role', 'admin');
+    userRole = 'admin';
+    document.getElementById('appGate').classList.add('hidden');
+    document.getElementById('gateErr').textContent = '';
+    applyRoleUI();
+    setTimeout(checkBackupReminder, 900);
+  } else {
+    document.getElementById('gateErr').textContent = '✕ Incorrect password';
+  }
+}
+function switchUser() {
+  sessionStorage.removeItem('pf_unlocked');
+  sessionStorage.removeItem('pf_role');
+  showRoleStep();
+  document.getElementById('appGate').classList.remove('hidden');
+  switchView('catalogue');
+}
+function applyRoleUI() {
+  document.body.classList.toggle('guest-mode', userRole !== 'admin');
+  const badge = document.getElementById('roleBadge');
+  if (badge) {
+    badge.className = 'role-badge ' + (userRole === 'admin' ? 'admin' : 'guest');
+    badge.textContent = (userRole === 'admin' ? '👑 Admin' : '👁 Guest') + ' · Switch';
+  }
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const gi = document.getElementById('gate_pwd_input');
+  if (gi) {
+    gi.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlockApp(); });
+  }
+});
+
+// Category schema: { name: 'Mojari', fields: [{key:'sole', label:'Sole Type', type:'text'}, ...] }
+// Every category automatically gets a 'price' field (number) — not stored in fields array, handled specially.
+let DB = { products: [], sales: [], categories: [] };
+
+let editingImages = [], colorTags = [], selectedCategory = null, editingId = null, addQtyTargetId = null;
+let ncFieldDefs = []; // temp field defs while building a new category
+let activeCategory = 'all';
+let openFilterPanelName = null;
+let filterColors = []; // selected color names
+let filterPriceMin = null, filterPriceMax = null;
+let filterStock = 'all';
+
+function save() {
+  try {
+    localStorage.setItem('pf_db3', JSON.stringify(DB));
+    return true;
+  } catch(e) {
+    toast('⚠ Storage error — could not save!');
+    return false;
+  }
+}
+function load() {
+  try {
+    const r = localStorage.getItem('pf_db3');
+    if (r) DB = JSON.parse(r);
+    if (!DB.categories) DB.categories = [];
+    if (!DB.products) DB.products = [];
+    if (!DB.sales) DB.sales = [];
+  } catch(e) {
+    toast('⚠ Could not load saved data');
+  }
+}
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+
+// ===== ACCESS CONTROL (admin-only actions) =====
+// Admin identity is already verified once at the app gate, so admin actions run
+// immediately here; guests are blocked and told to log in as admin.
+function requestAccess(action, payload) {
+  if (userRole !== 'admin') {
+    toast('🔒 Admin login required for this action');
+    return;
+  }
+  if (typeof action === 'string') {
+    switchView(action);
+  } else {
+    action(payload);
+  }
+}
+
+// ===== NAV =====
+function switchView(id) {
+  if (id !== 'catalogue' && userRole !== 'admin') { toast('🔒 Admin login required'); id = 'catalogue'; }
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['catalogue','add-product','bulk-add','manage-categories','reports','archived'][i] === id);
+  });
+  if (id === 'catalogue') renderCatalogue();
+  if (id === 'add-product') { clearForm(); document.getElementById('formTitle').textContent = 'Add New Item'; renderCatSelectGrid(); }
+  if (id === 'bulk-add') { renderBulkCategorySelect(); bulkRows = []; document.getElementById('bulk_category').value=''; renderBulkTable(); }
+  if (id === 'manage-categories') { renderCategoryList(); resetNewCategoryForm(); renderDashboardStats(); }
+  if (id === 'reports') { renderSalesReportFilters(); renderSalesReport(); }
+  if (id === 'archived') { renderArchivedList(); }
+  window.scrollTo(0,0);
+}
+
+// ===== CATEGORY MANAGEMENT =====
+function renderCatSelectGrid() {
+  const grid = document.getElementById('catSelectGrid');
+  if (!DB.categories.length) {
+    grid.innerHTML = '<div style="font-family:sans-serif;font-size:12px;color:var(--text-light)">No categories yet. Tap "Manage / Add New Category" below to create one.</div>';
+    return;
+  }
+  grid.innerHTML = DB.categories.map(c =>
+    `<div class="cat-select-card ${selectedCategory===c.name?'selected':''}" onclick="pickCategory('${c.name.replace(/'/g,"\\'")}')">${c.name}</div>`
+  ).join('');
+}
+
+function pickCategory(name) {
+  selectedCategory = name;
+  renderCatSelectGrid();
+  renderDynamicFields();
+  toggleStockFieldsUI();
+}
+
+function toggleStockFieldsUI() {
+  const cat = getCategoryDef(selectedCategory);
+  const isSet = !!(cat && cat.isSet);
+  document.getElementById('stockFieldNormal').style.display = isSet ? 'none' : 'block';
+  document.getElementById('stockFieldSet').style.display = isSet ? 'block' : 'none';
+  document.getElementById('alertFieldNormal').style.display = isSet ? 'none' : 'block';
+  document.getElementById('alertFieldSet').style.display = isSet ? 'block' : 'none';
+}
+
+function getCategoryDef(name) {
+  return DB.categories.find(c => c.name === name);
+}
+
+function renderDynamicFields() {
+  const section = document.getElementById('dynamicFieldsSection');
+  const container = document.getElementById('dynamicFieldsContainer');
+  const catNameEl = document.getElementById('dynamicFieldsCatName');
+  if (!selectedCategory) { section.style.display = 'none'; return; }
+  const cat = getCategoryDef(selectedCategory);
+  if (!cat) { section.style.display = 'none'; return; }
+
+  catNameEl.textContent = cat.name;
+  section.style.display = 'block';
+
+  let html = '';
+  if (cat.isSet) {
+    html += `<div class="form-group">
+      <label class="form-label">Set Pricing — sold separately or together <span class="req">*</span></label>
+      <div class="set-stock-row">
+        <div>
+          <label class="form-label">Turban Price (₹)</label>
+          <input class="form-input" id="f_turbanPrice" type="number" placeholder="0" oninput="updateProfitPreview()">
+        </div>
+        <div>
+          <label class="form-label">Shawl Price (₹)</label>
+          <input class="form-input" id="f_shawlPrice" type="number" placeholder="0" oninput="updateProfitPreview()">
+        </div>
+      </div>
+    </div>`;
+  } else {
+    html += `<div class="form-group">
+      <label class="form-label">${cat.name} Price (₹) <span class="req">*</span></label>
+      <input class="form-input" id="f_price" type="number" placeholder="0" oninput="updateProfitPreview()">
+    </div>`;
+  }
+
+  (cat.fields || []).forEach(f => {
+    html += `<div class="form-group">
+      <label class="form-label">${f.label}</label>
+      <input class="form-input" id="cf_${f.key}" type="${f.type==='number'?'number':'text'}" placeholder="${f.label}">
+    </div>`;
+  });
+
+  html += `<div class="form-group" style="background:var(--cream-dark);padding:10px 11px;border-radius:var(--radius-sm)">
+    <label class="form-label">💰 Costing (private — used only to calculate your profit &amp; margin)</label>`;
+  if (cat.isSet) {
+    html += `<div class="set-stock-row">
+      <div>
+        <label class="form-label">Turban Cost (₹)</label>
+        <input class="form-input" id="f_turbanCost" type="number" placeholder="0" oninput="updateProfitPreview()">
+      </div>
+      <div>
+        <label class="form-label">Shawl Cost (₹)</label>
+        <input class="form-input" id="f_shawlCost" type="number" placeholder="0" oninput="updateProfitPreview()">
+      </div>
+    </div>`;
+  } else {
+    html += `<div>
+      <label class="form-label">Cost Price (₹)</label>
+      <input class="form-input" id="f_costPrice" type="number" placeholder="0" oninput="updateProfitPreview()">
+    </div>`;
+  }
+  html += `<div id="profitPreview" style="font-family:sans-serif;font-size:12px;margin-top:8px;color:var(--text-mid)"></div>
+  </div>`;
+
+  container.innerHTML = html;
+  updateProfitPreview();
+}
+
+function updateProfitPreview() {
+  const el = document.getElementById('profitPreview');
+  if (!el) return;
+  const cat = getCategoryDef(selectedCategory);
+  let sell = 0, cost = 0;
+  if (cat && cat.isSet) {
+    const tp = parseFloat(document.getElementById('f_turbanPrice')?.value) || 0;
+    const sp = parseFloat(document.getElementById('f_shawlPrice')?.value) || 0;
+    const tc = parseFloat(document.getElementById('f_turbanCost')?.value) || 0;
+    const sc = parseFloat(document.getElementById('f_shawlCost')?.value) || 0;
+    sell = tp + sp; cost = tc + sc;
+  } else {
+    sell = parseFloat(document.getElementById('f_price')?.value) || 0;
+    cost = parseFloat(document.getElementById('f_costPrice')?.value) || 0;
+  }
+  const profit = sell - cost;
+  const margin = sell > 0 ? (profit / sell * 100) : 0;
+  const color = profit >= 0 ? '#2e7d32' : '#c62828';
+  el.innerHTML = `Selling ₹${sell.toLocaleString('en-IN')} · Cost ₹${cost.toLocaleString('en-IN')} · <strong style="color:${color}">Net Profit ₹${profit.toLocaleString('en-IN')} (${margin.toFixed(1)}% margin)</strong>`;
+}
+
+function renderCategoryList() {
+  const container = document.getElementById('categoryListContainer');
+  if (!DB.categories.length) {
+    container.innerHTML = '<div style="font-family:sans-serif;font-size:12px;color:var(--text-light);padding:8px 0">No categories created yet. Add one below.</div>';
+    return;
+  }
+  container.innerHTML = DB.categories.map(c => {
+    const fieldNames = (c.fields||[]).map(f=>f.label).join(', ') || 'Price only';
+    const inUse = DB.products.some(p => p.category === c.name);
+    const setTag = c.isSet ? ' <span style="color:var(--maroon);font-weight:700">· Turban+Shawl Set</span>' : '';
+    return `<div class="cat-list-item">
+      <div>
+        <div class="cat-list-name">${c.name}${setTag}</div>
+        <div class="cat-list-fields">Price + ${fieldNames}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-outline btn-sm" onclick="requestAccess(editCategoryFields,'${c.name.replace(/'/g,"\\'")}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.name.replace(/'/g,"\\'")}')" ${inUse?'title="Items exist in this category"':''}>Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+let ncEditingCategory = null; // name of category being edited, or null when creating new
+
+function editCategoryFields(name) {
+  const cat = getCategoryDef(name);
+  if (!cat) return;
+  ncEditingCategory = name;
+  document.getElementById('nc_name').value = cat.name;
+  document.getElementById('nc_isSet').checked = !!cat.isSet;
+  ncFieldDefs = (cat.fields||[]).map(f => ({ ...f, showDetail: f.showDetail !== false, showPreview: !!f.showPreview }));
+  renderNcFields();
+  document.getElementById('nc_saveBtnLabel').textContent = '✦ Update "' + cat.name + '"';
+  document.getElementById('nc_cancelEditBtn').style.display = 'inline-flex';
+  document.getElementById('categoryFormTitle').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function cancelEditCategory() {
+  ncEditingCategory = null;
+  resetNewCategoryForm();
+}
+
+function deleteCategory(name) {
+  const inUse = DB.products.some(p => p.category === name);
+  if (inUse) {
+    toast('⚠ Cannot delete — items exist in this category');
+    return;
+  }
+  DB.categories = DB.categories.filter(c => c.name !== name);
+  save();
+  toast('✓ Category deleted');
+  renderCategoryList();
+}
+
+// ===== DASHBOARD STATS (no hard limit on number of products — capped only by device storage) =====
+function renderDashboardStats() {
+  const el = document.getElementById('dashboardStats');
+  if (!el) return;
+  const activeProducts = DB.products.filter(p => !p.archived);
+  const totalProducts = DB.products.length;
+  const archivedCount = DB.products.filter(p => p.archived).length;
+  const totalStock = activeProducts.reduce((s,p) => s + (p.stock||0), 0);
+  const lowStockCount = activeProducts.filter(p => {
+    if (p.turbanStock !== undefined) {
+      const tLow = p.turbanStock <= (p.alertAtTurban||5);
+      const sLow = p.shawlStock <= (p.alertAtShawl||5);
+      return tLow || sLow;
+    }
+    return (p.stock||0) <= (p.alertAt||5);
+  }).length;
+  const totalSalesValue = DB.sales.reduce((s,x) => s + (x.total||0), 0);
+  el.innerHTML = `
+    <div class="stat-box"><div class="num">${totalProducts}</div><div class="lbl">Total Products</div></div>
+    <div class="stat-box"><div class="num">${DB.categories.length}</div><div class="lbl">Categories</div></div>
+    <div class="stat-box"><div class="num">${totalStock}</div><div class="lbl">Total Stock (pcs)</div></div>
+    <div class="stat-box"><div class="num" style="color:${lowStockCount?'#c62828':'#2e7d32'}">${lowStockCount}</div><div class="lbl">Low / Out of Stock</div></div>
+    <div class="stat-box"><div class="num" style="color:${archivedCount?'#8d6e00':'#2e7d32'}">${archivedCount}</div><div class="lbl">📦 Archived (Fabric Out)</div></div>
+  `;
+}
+
+// ===== SALES REPORT =====
+function renderSalesReportFilters() {
+  const custSel = document.getElementById('rep_customer');
+  const prodSel = document.getElementById('rep_product');
+  const customers = [...new Set(DB.sales.map(s => s.customer).filter(Boolean))].sort();
+  const products = [...new Set(DB.sales.map(s => s.design).filter(Boolean))].sort();
+  custSel.innerHTML = '<option value="">All Customers</option>' + customers.map(c => `<option value="${c.replace(/"/g,'&quot;')}">${c}</option>`).join('');
+  prodSel.innerHTML = '<option value="">All Products</option>' + products.map(d => `<option value="${d.replace(/"/g,'&quot;')}">${d}</option>`).join('');
+}
+function clearReportFilters() {
+  document.getElementById('rep_customer').value = '';
+  document.getElementById('rep_product').value = '';
+  document.getElementById('rep_from').value = '';
+  document.getElementById('rep_to').value = '';
+  renderSalesReport();
+}
+function getFilteredSales() {
+  const cust = document.getElementById('rep_customer').value;
+  const prod = document.getElementById('rep_product').value;
+  const from = document.getElementById('rep_from').value;
+  const to = document.getElementById('rep_to').value;
+  return DB.sales.filter(s => {
+    if (cust && s.customer !== cust) return false;
+    if (prod && s.design !== prod) return false;
+    if (from && s.date < from) return false;
+    if (to && s.date > to) return false;
+    return true;
+  }).sort((a,b) => (b.date||'').localeCompare(a.date||''));
+}
+function renderSalesReport() {
+  const sales = getFilteredSales();
+  const list = document.getElementById('reportList');
+  const totalQty = sales.reduce((s,x) => s + (x.qty||0), 0);
+  const totalAmt = sales.reduce((s,x) => s + (x.total||0), 0);
+  const uniqueCustomers = new Set(sales.map(s => s.customer).filter(Boolean)).size;
+  const totalCost = sales.reduce((s,x) => s + ((x.costAtSale!==undefined ? x.costAtSale : 0) * (x.qty||0)), 0);
+  const totalProfit = totalAmt - totalCost;
+  const margin = totalAmt > 0 ? (totalProfit / totalAmt * 100) : 0;
+  const pColor = totalProfit >= 0 ? '#2e7d32' : '#c62828';
+
+  document.getElementById('reportStats').innerHTML = `
+    <div class="stat-box"><div class="num">${sales.length}</div><div class="lbl">Sales</div></div>
+    <div class="stat-box"><div class="num">${totalQty}</div><div class="lbl">Pieces Sold</div></div>
+    <div class="stat-box"><div class="num">₹${totalAmt.toLocaleString('en-IN')}</div><div class="lbl">Total Amount</div></div>
+    <div class="stat-box"><div class="num">${uniqueCustomers}</div><div class="lbl">Customers</div></div>
+    <div class="stat-box"><div class="num">₹${totalCost.toLocaleString('en-IN')}</div><div class="lbl">Total Cost</div></div>
+    <div class="stat-box"><div class="num" style="color:${pColor}">₹${totalProfit.toLocaleString('en-IN')}</div><div class="lbl">Net Profit</div></div>
+    <div class="stat-box"><div class="num" style="color:${pColor}">${margin.toFixed(1)}%</div><div class="lbl">Profit Margin</div></div>
+  `;
+  document.getElementById('rep_count').textContent = '(' + sales.length + ')';
+
+  if (!sales.length) {
+    list.innerHTML = '<div style="font-family:sans-serif;font-size:12px;color:var(--text-light);padding:8px 0">No sales match this filter.</div>';
+    return;
+  }
+  list.innerHTML = sales.map(s => {
+    const cost = (s.costAtSale!==undefined ? s.costAtSale : 0) * (s.qty||0);
+    const profit = (s.total||0) - cost;
+    const hasCost = s.costAtSale !== undefined && s.costAtSale > 0;
+    return `
+    <div class="report-row">
+      <div>
+        <div class="r-main">${s.design} — ${s.productName||''}</div>
+        <div class="r-sub">${s.customer||'Walk-in'} · ${s.qty} pcs${s.saleType?' · '+s.saleType:''} · ${s.date||''}${hasCost?` · <span style="color:${profit>=0?'#2e7d32':'#c62828'}">profit ₹${profit.toLocaleString('en-IN')}</span>`:''}</div>
+      </div>
+      <div class="r-amt">₹${(s.total||0).toLocaleString('en-IN')}</div>
+    </div>
+  `;}).join('');
+}
+async function downloadSalesReportPDF() {
+  const sales = getFilteredSales();
+  if (!sales.length) { toast('⚠ No sales to include in this report'); return; }
+  toast('⏳ Building report…');
+  try { await loadJsPDF(); } catch(e) { toast('⚠ Need internet to load PDF library'); return; }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW = 210, margin = 12;
+  let y = margin;
+
+  doc.setFontSize(16); doc.setTextColor(74,14,14);
+  doc.text('Pratap Fashion — Sales Report', margin, y); y += 7;
+  doc.setFontSize(9); doc.setTextColor(120,120,120);
+  const cust = document.getElementById('rep_customer').value || 'All Customers';
+  const prod = document.getElementById('rep_product').value || 'All Products';
+  doc.text(`Customer: ${cust}  ·  Product: ${prod}  ·  Generated: ${new Date().toLocaleDateString('en-IN')}`, margin, y); y += 8;
+
+  doc.setDrawColor(200,180,140); doc.line(margin, y, pageW-margin, y); y += 6;
+  doc.setFontSize(9); doc.setTextColor(74,14,14);
+  doc.text('Date', margin, y); doc.text('Design', margin+22, y); doc.text('Customer', margin+62, y);
+  doc.text('Qty', margin+112, y); doc.text('Price', margin+128, y); doc.text('Total', margin+150, y); doc.text('Type', margin+170, y);
+  y += 5;
+  doc.setDrawColor(220,220,220); doc.line(margin, y, pageW-margin, y); y += 4;
+
+  doc.setFontSize(8.5); doc.setTextColor(40,40,40);
+  let totalQty = 0, totalAmt = 0;
+  sales.forEach(s => {
+    if (y > 275) { doc.addPage(); y = margin; }
+    doc.text(String(s.date||''), margin, y);
+    doc.text(String(s.design||''), margin+22, y);
+    doc.text(String(s.customer||'Walk-in').slice(0,18), margin+62, y);
+    doc.text(String(s.qty||0), margin+112, y);
+    doc.text('₹'+Number(s.price||0).toLocaleString('en-IN'), margin+128, y);
+    doc.text('₹'+Number(s.total||0).toLocaleString('en-IN'), margin+150, y);
+    doc.text(String(s.saleType||'—').slice(0,14), margin+170, y);
+    totalQty += s.qty||0; totalAmt += s.total||0;
+    y += 5.5;
+  });
+
+  y += 3; doc.setDrawColor(200,180,140); doc.line(margin, y, pageW-margin, y); y += 6;
+  doc.setFontSize(10); doc.setTextColor(74,14,14);
+  doc.text(`Total Sales: ${sales.length}   Total Pieces: ${totalQty}   Total Amount: ₹${totalAmt.toLocaleString('en-IN')}`, margin, y);
+
+  doc.save('pratap-fashion-sales-report-' + new Date().toISOString().split('T')[0] + '.pdf');
+  toast('✓ Sales report downloaded');
+}
+
+function resetNewCategoryForm() {
+  document.getElementById('nc_name').value = '';
+  document.getElementById('nc_isSet').checked = false;
+  ncFieldDefs = [];
+  ncEditingCategory = null;
+  document.getElementById('nc_saveBtnLabel').textContent = '✦ Save Category';
+  document.getElementById('nc_cancelEditBtn').style.display = 'none';
+  renderNcFields();
+}
+
+function addFieldDefRow() {
+  ncFieldDefs.push({ key: 'f'+Date.now()+Math.floor(Math.random()*1000), label: '', type: 'text', showDetail: true, showPreview: false });
+  renderNcFields();
+}
+
+function renderNcFields() {
+  const container = document.getElementById('nc_fieldsContainer');
+  if (!ncFieldDefs.length) {
+    container.innerHTML = '<div style="font-family:sans-serif;font-size:11px;color:var(--text-light);padding:4px 0">No extra fields added yet (Price is always included).</div>';
+    return;
+  }
+  container.innerHTML = ncFieldDefs.map((f,i) => `
+    <div class="field-def-row">
+      <input class="form-input" placeholder="Field name e.g. Sole Type" value="${f.label.replace(/"/g,'&quot;')}" oninput="updateNcFieldLabel(${i}, this.value)">
+      <select class="form-select" onchange="updateNcFieldType(${i}, this.value)" style="max-width:90px">
+        <option value="text" ${f.type==='text'?'selected':''}>Text</option>
+        <option value="number" ${f.type==='number'?'selected':''}>Number</option>
+      </select>
+      <button class="field-def-remove" onclick="removeNcField(${i})">✕</button>
+      <div class="field-def-toggles">
+        <label><input type="checkbox" ${f.showDetail!==false?'checked':''} onchange="updateNcFieldToggle(${i},'showDetail',this.checked)"> Show in Full Detail</label>
+        <label><input type="checkbox" ${f.showPreview?'checked':''} onchange="updateNcFieldToggle(${i},'showPreview',this.checked)"> Show in Card Preview</label>
+      </div>
+    </div>
+  `).join('');
+}
+function updateNcFieldLabel(i, val) { ncFieldDefs[i].label = val; }
+function updateNcFieldType(i, val) { ncFieldDefs[i].type = val; }
+function updateNcFieldToggle(i, key, val) { ncFieldDefs[i][key] = val; }
+function removeNcField(i) { ncFieldDefs.splice(i,1); renderNcFields(); }
+
+function saveCategory() {
+  const name = document.getElementById('nc_name').value.trim();
+  if (!name) { toast('Enter a category name'); return; }
+  const isSet = document.getElementById('nc_isSet').checked;
+  const fields = ncFieldDefs.filter(f => f.label.trim()).map(f => ({
+    key: f.key, label: f.label.trim(), type: f.type,
+    showDetail: f.showDetail !== false, showPreview: !!f.showPreview
+  }));
+
+  if (ncEditingCategory) {
+    // Updating an existing category
+    const idx = DB.categories.findIndex(c => c.name === ncEditingCategory);
+    if (idx === -1) { toast('⚠ Category not found'); return; }
+    if (name.toLowerCase() !== ncEditingCategory.toLowerCase() &&
+        DB.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+      toast('⚠ Another category already has that name');
+      return;
+    }
+    const oldName = ncEditingCategory;
+    DB.categories[idx] = { ...DB.categories[idx], name, fields, isSet };
+    if (oldName !== name) {
+      DB.products.forEach(p => { if (p.category === oldName) p.category = name; });
+    }
+    save();
+    toast('✓ Category "'+name+'" updated');
+  } else {
+    if (DB.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+      toast('⚠ Category already exists');
+      return;
+    }
+    DB.categories.push({ name, fields, isSet });
+    save();
+    toast('✓ Category "'+name+'" created');
+  }
+  resetNewCategoryForm();
+  renderCategoryList();
+}
+
+// ===== SEARCH =====
+document.getElementById('searchInput').addEventListener('input', function() {
+  activeCategory = 'all';
+  renderCatalogue(this.value.trim());
+});
+
+// ===== FILTER BAR (category tabs) =====
+function filterCat(cat, el) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-chip[data-cat]').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  renderCatalogue();
+}
+
+function renderFilterBar() {
+  const bar = document.getElementById('filterBar');
+  const cats = [...new Set(DB.products.filter(p => !p.archived).map(p => p.category).filter(Boolean))];
+  bar.innerHTML = `<button class="filter-chip ${activeCategory==='all'?'active':''}" data-cat="all" onclick="filterCat('all',this)">All</button>` +
+    cats.map(c => `<button class="filter-chip ${activeCategory===c?'active':''}" data-cat="${c}" onclick="filterCat('${c.replace(/'/g,"\\'")}',this)">${c}</button>`).join('');
+}
+
+// ===== COMBINED FILTER PANEL (hamburger menu) =====
+function toggleCombinedFilterPanel() {
+  const panel = document.getElementById('combinedFilterPanel');
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+  } else {
+    panel.classList.add('open');
+    renderFilterColorGrid();
+    updateStockFilterUI();
+  }
+}
+
+function renderFilterColorGrid() {
+  const grid = document.getElementById('filterColorGrid');
+  const allColors = new Map();
+  DB.products.filter(p => !p.archived).forEach(p => (p.colors||[]).forEach(c => { if (!allColors.has(c.name)) allColors.set(c.name, c.hex); }));
+  if (!allColors.size) {
+    grid.innerHTML = '<div style="font-family:sans-serif;font-size:12px;color:var(--text-light)">No colours added to any item yet.</div>';
+    return;
+  }
+  grid.innerHTML = '<div style="font-family:sans-serif;font-size:10px;color:var(--text-light);margin-bottom:6px">Tap to select — you can choose more than one colour</div>' +
+    [...allColors.entries()].map(([name,hex]) =>
+    `<div class="filter-color-chip ${filterColors.includes(name)?'selected':''}" onclick="toggleFilterColor('${name.replace(/'/g,"\\'")}')">
+       <span class="dot" style="background:${hex}"></span><span>${name}</span>${filterColors.includes(name)?' ✓':''}
+     </div>`
+  ).join('');
+}
+function toggleFilterColor(name) {
+  const idx = filterColors.indexOf(name);
+  if (idx > -1) filterColors.splice(idx,1); else filterColors.push(name);
+  renderFilterColorGrid();
+}
+function setStockFilter(val) { filterStock = val; updateStockFilterUI(); }
+function updateStockFilterUI() {
+  ['all','in','low','out'].forEach(v => {
+    const el = document.getElementById('stockOpt'+v.charAt(0).toUpperCase()+v.slice(1));
+    if (el) el.classList.toggle('active', filterStock===v);
+  });
+}
+
+function clearAllFilters() {
+  filterColors = [];
+  filterPriceMin = null; filterPriceMax = null;
+  filterStock = 'all';
+  document.getElementById('filterPriceMin').value = '';
+  document.getElementById('filterPriceMax').value = '';
+  renderFilterColorGrid();
+  updateStockFilterUI();
+  applyFilters();
+}
+
+function applyFilters() {
+  filterPriceMin = parseFloat(document.getElementById('filterPriceMin').value) || null;
+  filterPriceMax = parseFloat(document.getElementById('filterPriceMax').value) || null;
+  updateFilterToggleStates();
+  renderCatalogue(document.getElementById('searchInput').value.trim());
+  document.getElementById('combinedFilterPanel').classList.remove('open');
+}
+
+function updateFilterToggleStates() {
+  const hasActive = filterColors.length>0 || filterPriceMin!==null || filterPriceMax!==null || filterStock!=='all';
+  document.getElementById('hamburgerBtn').classList.toggle('has-active', hasActive);
+}
+
+function getProductPrice(p) {
+  return p.price ? Number(p.price) : 0;
+}
+
+// ===== PDF EXPORT (filtered images, grid layout) =====
+function getCurrentlyFilteredProducts() {
+  let products = DB.products.filter(p => !p.archived);
+  if (activeCategory !== 'all') products = products.filter(p => p.category === activeCategory);
+  const search = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (search) {
+    products = products.filter(p =>
+      p.design.toLowerCase().includes(search) ||
+      (p.name||'').toLowerCase().includes(search) ||
+      (p.category||'').toLowerCase().includes(search) ||
+      (p.colors||[]).some(c => c.name.toLowerCase().includes(search))
+    );
+  }
+  if (filterColors.length) products = products.filter(p => (p.colors||[]).some(c => filterColors.includes(c.name)));
+  if (filterPriceMin !== null) products = products.filter(p => getProductPrice(p) >= filterPriceMin);
+  if (filterPriceMax !== null) products = products.filter(p => getProductPrice(p) <= filterPriceMax);
+  if (filterStock !== 'all') {
+    products = products.filter(p => {
+      const stock = p.stock || 0;
+      const alert = p.alertAt || 5;
+      if (filterStock === 'out') return stock === 0;
+      if (filterStock === 'low') return stock > 0 && stock <= alert;
+      if (filterStock === 'in') return stock > alert;
+      return true;
+    });
+  }
+  products.sort((a,b) => {
+    const na = a.design.replace(/[^0-9]/g,''), nb = b.design.replace(/[^0-9]/g,'');
+    if (na && nb) return parseInt(na)-parseInt(nb);
+    return a.design.localeCompare(b.design);
+  });
+  return products;
+}
+
+let jsPDFLoaded = false;
+function loadJsPDF() {
+  return new Promise((resolve, reject) => {
+    if (window.jspdf) { jsPDFLoaded = true; resolve(); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    script.onload = () => { jsPDFLoaded = true; resolve(); };
+    script.onerror = () => reject(new Error('Could not load PDF library — check internet connection'));
+    document.head.appendChild(script);
+  });
+}
+
+function loadImageAsDataUrl(src) {
+  return new Promise((resolve) => {
+    if (src.startsWith('data:')) { resolve(src); return; }
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0);
+      try { resolve(canvas.toDataURL('image/jpeg', 0.85)); } catch(e) { resolve(null); }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function getImgDimensions(dataUrl) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve({ w: img.naturalWidth, h: img.naturalHeight });
+    img.onerror = () => resolve({ w: 1, h: 1 });
+    img.src = dataUrl;
+  });
+}
+
+// ===== PDF OPTION MODAL =====
+function downloadFilteredPDF() {
+  const products = getCurrentlyFilteredProducts();
+  if (!products.length) { toast('⚠ No items match the current filter'); return; }
+
+  const existing = document.getElementById('pdfOptionModal');
+  if (existing) existing.remove();
+
+  const count = products.length;
+  const countImg = products.filter(p => p.images && p.images.length).length;
+
+  const ov = document.createElement('div');
+  ov.id = 'pdfOptionModal';
+  ov.className = 'modal-overlay open';
+  ov.style.zIndex = 500;
+  ov.innerHTML = `<div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <div class="modal-title">⬇ Download PDF</div>
+      <button class="modal-close" onclick="document.getElementById('pdfOptionModal').remove()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-family:sans-serif;font-size:12px;color:var(--text-light);margin-bottom:14px">${count} items in current filter${countImg < count ? ' · '+countImg+' have images' : ''}</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-primary" style="justify-content:center;padding:14px" onclick="document.getElementById('pdfOptionModal').remove();generateImagesPDF()">
+          🖼 Images PDF<br><span style="font-size:10px;font-weight:400;opacity:0.8">A4 grid of product photos</span>
+        </button>
+        <button class="btn btn-outline" style="justify-content:center;padding:14px" onclick="document.getElementById('pdfOptionModal').remove();generatePriceTablePDF()">
+          📋 Price List PDF<br><span style="font-size:10px;opacity:0.7">Design No. &amp; Price in table format</span>
+        </button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', function(e){ if(e.target===this) this.remove(); });
+}
+
+// ===== IMAGES PDF — ONE product image per full A4 page =====
+async function generateImagesPDF() {
+  const products = getCurrentlyFilteredProducts().filter(p => p.images && p.images.length);
+  if (!products.length) { toast('⚠ No items with images in current filter'); return; }
+  toast('⏳ Building image PDF…');
+  try { await loadJsPDF(); } catch(e) { toast('⚠ Need internet to load PDF library'); return; }
+
+  const { jsPDF } = window.jspdf;
+  const pageW = 210, pageH = 297;
+  const margin = 10; // outer margin on the A4 page
+  const labelH = 12; // reserved space at bottom for design no. / name
+
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const availW = pageW - margin * 2;
+  const availH = pageH - margin * 2 - labelH;
+
+  let pageCount = 0;
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    const dataUrl = await loadImageAsDataUrl(p.images[0]);
+    if (!dataUrl) continue;
+
+    if (pageCount > 0) doc.addPage();
+    pageCount++;
+
+    try {
+      const dims = await getImgDimensions(dataUrl);
+      const aspect = dims.w / dims.h;
+      let drawW = availW, drawH = availW / aspect;
+      if (drawH > availH) { drawH = availH; drawW = availH * aspect; }
+      const ox = margin + (availW - drawW) / 2;
+      const oy = margin + (availH - drawH) / 2;
+      doc.addImage(dataUrl, 'JPEG', ox, oy, drawW, drawH);
+    } catch(e) {}
+
+    // Label below the image: Design No. + Name
+    doc.setTextColor(74, 14, 14);
+    doc.setFontSize(12);
+    const label = p.design + (p.name ? '  —  ' + p.name : '');
+    doc.text(label, pageW / 2, pageH - margin - labelH + 9, { align: 'center' });
+  }
+
+  if (!pageCount) { toast('⚠ Could not load any images'); return; }
+  doc.save('pratap-fashion-images-' + new Date().toISOString().split('T')[0] + '.pdf');
+  toast('✓ Images PDF downloaded — ' + pageCount + ' pages (1 image each)');
+}
+
+// ===== PRICE TABLE PDF — Design No. + Price only =====
+async function generatePriceTablePDF() {
+  const products = getCurrentlyFilteredProducts();
+  if (!products.length) { toast('⚠ No items in current filter'); return; }
+  toast('⏳ Building price table PDF…');
+  try { await loadJsPDF(); } catch(e) { toast('⚠ Need internet to load PDF library'); return; }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+  const pageW = 210, pageH = 297;
+  const margin = 14;
+  let y = margin;
+
+  // Header
+  doc.setFillColor(74, 14, 14);
+  doc.rect(0, 0, pageW, 20, 'F');
+  doc.setTextColor(201, 168, 76);
+  doc.setFontSize(14);
+  doc.text('Pratap Fashion — Price List', margin, 13);
+  doc.setFontSize(8);
+  doc.text(new Date().toLocaleDateString('en-IN'), pageW - margin, 13, { align: 'right' });
+  y = 28;
+
+  // Table header row — Design No. | Turban Rs | Shawl Rs | Total Rs
+  const col1x = margin, col2x = margin + 92, col3x = margin + 127, col4x = margin + 160;
+  const rowH = 9;
+  function drawHeaderRow() {
+    doc.setFillColor(240, 230, 204);
+    doc.rect(margin, y - 6, pageW - margin*2, rowH, 'F');
+    doc.setDrawColor(212, 168, 67);
+    doc.setLineWidth(0.3);
+    doc.rect(margin, y - 6, pageW - margin*2, rowH);
+    doc.setTextColor(107, 26, 26);
+    doc.setFontSize(9.5);
+    doc.text('Design No.', col1x + 3, y);
+    doc.text('Turban Rs', col2x + 3, y);
+    doc.text('Shawl Rs', col3x + 3, y);
+    doc.text('Total Rs', col4x + 3, y);
+    y += rowH;
+  }
+  drawHeaderRow();
+
+  let altRow = false;
+  for (const p of products) {
+    if (y + rowH > pageH - margin) {
+      doc.addPage();
+      // Repeat header on new page
+      doc.setFillColor(74, 14, 14);
+      doc.rect(0, 0, pageW, 14, 'F');
+      doc.setTextColor(201, 168, 76);
+      doc.setFontSize(10);
+      doc.text('Pratap Fashion — Price List (contd.)', margin, 10);
+      y = 22;
+      drawHeaderRow();
+      altRow = false;
+    }
+
+    if (altRow) {
+      doc.setFillColor(251, 246, 236);
+      doc.rect(margin, y - 6, pageW - margin*2, rowH, 'F');
+    }
+    doc.setDrawColor(212, 168, 67);
+    doc.setLineWidth(0.2);
+    doc.rect(margin, y - 6, pageW - margin*2, rowH);
+
+    const pCat = getCategoryDef(p.category);
+    const isSetItem = !!(pCat && pCat.isSet);
+
+    doc.setTextColor(30, 10, 10);
+    doc.setFontSize(9);
+    doc.text((p.design + (p.name ? '  ' + p.name : '')).slice(0,42), col1x + 3, y);
+    doc.text(isSetItem ? Number(p.turbanPrice||0).toLocaleString('en-IN') : '—', col2x + 3, y);
+    doc.text(isSetItem ? Number(p.shawlPrice||0).toLocaleString('en-IN') : '—', col3x + 3, y);
+    doc.text(p.price ? Number(p.price).toLocaleString('en-IN') : '—', col4x + 3, y);
+
+    y += rowH;
+    altRow = !altRow;
+  }
+
+  doc.save('pratap-fashion-pricelist-' + new Date().toISOString().split('T')[0] + '.pdf');
+  toast('✓ Price List PDF downloaded — ' + products.length + ' items');
+}
+
+
+// ===== CATALOGUE =====
+function renderCatalogue(search = '') {
+  renderFilterBar();
+  updateFilterToggleStates();
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  let products = DB.products.filter(p => !p.archived);
+
+  if (activeCategory !== 'all') products = products.filter(p => p.category === activeCategory);
+
+  if (search) {
+    const q = search.toLowerCase();
+    products = products.filter(p =>
+      p.design.toLowerCase().includes(q) ||
+      (p.name||'').toLowerCase().includes(q) ||
+      (p.category||'').toLowerCase().includes(q) ||
+      (p.colors||[]).some(c => c.name.toLowerCase().includes(q))
+    );
+  }
+
+  if (filterColors.length) {
+    products = products.filter(p => (p.colors||[]).some(c => filterColors.includes(c.name)));
+  }
+
+  if (filterPriceMin !== null) products = products.filter(p => getProductPrice(p) >= filterPriceMin);
+  if (filterPriceMax !== null) products = products.filter(p => getProductPrice(p) <= filterPriceMax);
+
+  if (filterStock !== 'all') {
+    products = products.filter(p => {
+      const stock = p.stock || 0;
+      const alert = p.alertAt || 5;
+      if (filterStock === 'out') return stock === 0;
+      if (filterStock === 'low') return stock > 0 && stock <= alert;
+      if (filterStock === 'in') return stock > alert;
+      return true;
+    });
+  }
+
+  products.sort((a,b) => {
+    const na = a.design.replace(/[^0-9]/g,''), nb = b.design.replace(/[^0-9]/g,'');
+    if (na && nb) return parseInt(na)-parseInt(nb);
+    return a.design.localeCompare(b.design);
+  });
+
+  if (!products.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  grid.innerHTML = products.map(p => {
+    const stock = p.stock || 0;
+    const alertAt = p.alertAt || 5;
+    const isLow = stock > 0 && stock <= alertAt;
+    const isOut = stock === 0;
+    const qtyClass = isOut ? 'qty-out' : isLow ? 'qty-low' : 'qty-ok';
+    const qtyLabel = isOut ? 'Out' : stock + ' pcs';
+    const dotHtml = (isLow || isOut) ? '<span class="stock-dot"></span>' : '';
+
+    const imgHtml = p.images && p.images.length
+      ? `<img src="${p.images[0]}" alt="${p.design}" loading="lazy">`
+      : `<div class="card-img-placeholder">🏮<span>${p.category||'Item'}</span></div>`;
+
+    const priceStr = p.price ? '₹'+Number(p.price).toLocaleString('en-IN') : '—';
+    const priceHtml = `<div class="card-price-row">
+        <div class="card-price">${priceStr}</div>
+        <div class="card-qty ${qtyClass}">${dotHtml}${qtyLabel}</div>
+      </div>`;
+
+    const colDots = (p.colors||[]).slice(0,5).map(c =>
+      `<div class="color-dot" style="background:${c.hex}" title="${c.name}"></div>`
+    ).join('');
+
+    const cat = getCategoryDef(p.category);
+    let previewFieldsHtml = '';
+    if (cat && cat.fields && cat.fields.length) {
+      previewFieldsHtml = (cat.fields||[]).filter(f => f.showPreview).map(f => {
+        const val = p.customFields ? p.customFields[f.key] : null;
+        if (!val) return '';
+        return `<div class="card-item-name" style="margin-bottom:2px"><strong>${f.label}:</strong> ${val}</div>`;
+      }).join('');
+    }
+
+    const setBreakdownHtml = (cat && cat.isSet)
+      ? (() => {
+          const tS = p.turbanStock||0, sS = p.shawlStock||0;
+          const tAlert = p.alertAtTurban || 5, sAlert = p.alertAtShawl || 5;
+          const tCls = tS===0 ? 'out' : tS<=tAlert ? 'low' : '';
+          const sCls = sS===0 ? 'out' : sS<=sAlert ? 'low' : '';
+          return `<div class="card-set-breakdown">
+           <span class="set-pill ${tCls}">Turban: ${tS===0?'Out':tS+' pcs'}</span>
+           <span class="set-pill ${sCls}">Shawl: ${sS===0?'Out':sS+' pcs'}</span>
+         </div>`;
+        })()
+      : '';
+
+    return `<div class="product-card" onclick="openDetail('${p.id}')">
+      <div class="card-img-wrap">${imgHtml}</div>
+      <div class="card-body">
+        <div class="card-design-no">${p.design}</div>
+        <div class="card-item-name">${p.name||p.category||'—'}</div>
+        ${previewFieldsHtml}
+        ${priceHtml}
+        ${setBreakdownHtml}
+        ${colDots ? `<div class="card-colors">${colDots}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== DETAIL MODAL =====
+function openDetail(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('detailTitle').textContent = p.design + (p.name ? ' — '+p.name : '') + (p.archived ? '  📦' : '');
+  const archivedNote = p.archived ? `<div style="font-family:sans-serif;font-size:11.5px;color:#c62828;background:#ffebee;padding:8px 10px;border-radius:8px;margin-bottom:8px">📦 Archived — fabric is out of stock. Not visible in the main catalogue.</div>` : '';
+  const stock = p.stock || 0;
+  const alertAt = p.alertAt || 5;
+
+  let imgHtml = '';
+  if (p.images && p.images.length === 1) {
+    imgHtml = `<img class="detail-img-single" src="${p.images[0]}" onclick="openFullImg(this.src)" alt="Tap to zoom">`;
+  } else if (p.images && p.images.length > 1) {
+    imgHtml = `<div class="detail-imgs">${p.images.map(src => `<img class="detail-img-item" src="${src}" onclick="openFullImg(this.src)" alt="Tap to zoom">`).join('')}</div>`;
+  } else {
+    imgHtml = `<div class="detail-img-placeholder">🏮</div>`;
+  }
+
+  const cat = getCategoryDef(p.category);
+
+  let priceBlock = '';
+  if (cat && cat.isSet && (p.turbanPrice || p.shawlPrice)) {
+    priceBlock = `<div class="price-block">
+      <div class="price-row"><span class="price-lbl">Turban Price</span><span class="price-val">₹${Number(p.turbanPrice||0).toLocaleString('en-IN')}</span></div>
+      <div class="price-row"><span class="price-lbl">Shawl Price</span><span class="price-val">₹${Number(p.shawlPrice||0).toLocaleString('en-IN')}</span></div>
+      <div class="price-row" style="border-top:1px dashed var(--border);padding-top:6px;margin-top:2px"><span class="price-lbl"><strong>Full Set</strong></span><span class="price-val">₹${Number(p.price||0).toLocaleString('en-IN')}</span></div>
+    </div>`;
+  } else if (p.price) {
+    priceBlock = `<div class="price-block">
+      <div class="price-row"><span class="price-lbl">${p.category||'Item'} Price</span><span class="price-val">₹${Number(p.price).toLocaleString('en-IN')}</span></div>
+    </div>`;
+  }
+
+  let costBlock = '';
+  if (userRole === 'admin') {
+    const cost = cat && cat.isSet ? (Number(p.turbanCost||0) + Number(p.shawlCost||0)) : Number(p.costPrice||0);
+    const sell = Number(p.price||0);
+    if (cost || sell) {
+      const profit = sell - cost;
+      const margin = sell > 0 ? (profit / sell * 100) : 0;
+      const pColor = profit >= 0 ? '#2e7d32' : '#c62828';
+      costBlock = `<div class="price-block" style="background:var(--cream-dark)">
+        <div class="price-row"><span class="price-lbl">💰 Cost Price</span><span class="price-val" style="color:var(--text-mid)">₹${cost.toLocaleString('en-IN')}</span></div>
+        <div class="price-row"><span class="price-lbl">Net Profit</span><span class="price-val" style="color:${pColor}">₹${profit.toLocaleString('en-IN')}</span></div>
+        <div class="price-row"><span class="price-lbl">Margin</span><span class="price-val" style="color:${pColor}">${margin.toFixed(1)}%</span></div>
+      </div>`;
+    }
+  }
+
+  let customFieldsHtml = '';
+  if (cat && cat.fields && cat.fields.length) {
+    customFieldsHtml = (cat.fields||[]).filter(f => f.showDetail !== false).map(f => {
+      const val = p.customFields ? p.customFields[f.key] : null;
+      if (!val) return '';
+      return `<div class="detail-row"><span class="detail-label">${f.label}</span><span class="detail-value">${val}</span></div>`;
+    }).join('');
+  }
+
+  let colorsHtml = '';
+  if (p.colors && p.colors.length) {
+    colorsHtml = `<div class="colors-section">
+      <div class="colors-lbl">Available Colours</div>
+      <div class="colors-row">${p.colors.map(c => `<div class="color-item"><div class="color-swatch" style="background:${c.hex}"></div><div class="color-name">${c.name}</div></div>`).join('')}</div>
+    </div>`;
+  }
+
+  const isLow = stock > 0 && stock <= alertAt;
+  const isOut = stock === 0;
+  const stockDot = (isLow || isOut) ? '<span class="stock-dot" style="margin-right:5px"></span>' : '';
+  const stockColor = isOut ? '#c62828' : isLow ? '#e65100' : '#2e7d32';
+
+  let stockRowHtml;
+  if (cat && cat.isSet) {
+    const tStock = p.turbanStock||0, sStock = p.shawlStock||0;
+    const tAlert = p.alertAtTurban || 5, sAlert = p.alertAtShawl || 5;
+    const tColor = tStock === 0 ? '#c62828' : (tStock <= tAlert ? '#e65100' : '#2e7d32');
+    const sColor = sStock === 0 ? '#c62828' : (sStock <= sAlert ? '#e65100' : '#2e7d32');
+    stockRowHtml = `
+      <div class="detail-row"><span class="detail-label">Turban Stock</span><span class="detail-value" style="color:${tColor}">${tStock} pcs${tStock===0?' (Out)':tStock<=tAlert?' (Low)':''}</span></div>
+      <div class="detail-row"><span class="detail-label">Shawl Stock</span><span class="detail-value" style="color:${sColor}">${sStock} pcs${sStock===0?' (Out)':sStock<=sAlert?' (Low)':''}</span></div>
+    `;
+  } else {
+    stockRowHtml = `<div class="detail-row">
+      <span class="detail-label">Stock</span>
+      <span class="detail-value" style="color:${stockColor};display:flex;align-items:center">${stockDot}${stock} pcs${isOut?' (Out of stock)':isLow?' (Low stock)':''}</span>
+    </div>`;
+  }
+
+  document.getElementById('detailBody').innerHTML = `
+    ${archivedNote}
+    ${imgHtml}
+    <div class="detail-row"><span class="detail-label">Design No.</span><span class="detail-value">${p.design}</span></div>
+    <div class="detail-row"><span class="detail-label">Category</span><span class="detail-value">${p.category||'—'}</span></div>
+    ${customFieldsHtml}
+    ${stockRowHtml}
+    ${priceBlock}
+    ${costBlock}
+    ${colorsHtml}
+    ${p.notes ? `<div style="font-family:sans-serif;font-size:12px;color:var(--text-light);margin-top:8px;padding:9px;background:var(--cream-dark);border-radius:8px">${p.notes}</div>` : ''}
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="shareProduct('${p.id}')">🔗 Share</button>
+      ${!p.archived ? `<button class="btn btn-primary btn-sm admin-only" onclick="closeModal('detailModal');requestAccess(openSaleModalFor,'${p.id}')">Sale</button>` : ''}
+      ${!p.archived ? `<button class="btn btn-outline btn-sm admin-only" onclick="closeModal('detailModal');requestAccess(openAddQty,'${p.id}')">+ Qty</button>` : ''}
+      <button class="btn btn-outline btn-sm admin-only" onclick="requestAccess(editProduct,'${p.id}')">Edit</button>
+      ${p.archived
+        ? `<button class="btn btn-primary btn-sm admin-only" onclick="requestAccess(unarchiveProduct,'${p.id}')">♻ Unarchive</button>`
+        : `<button class="btn btn-outline btn-sm admin-only" onclick="requestAccess(archiveProduct,'${p.id}')">📦 Archive (Fabric Out)</button>`}
+      <button class="btn btn-danger btn-sm admin-only" onclick="requestAccess(confirmDeleteProduct,'${p.id}')">Delete</button>
+    </div>
+  `;
+  openModal('detailModal');
+}
+
+// ===== SHARE PRODUCT =====
+async function shareProduct(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  const priceStr = p.price ? '₹'+Number(p.price).toLocaleString('en-IN') : 'Price on request';
+  const text = `${p.design} — ${p.name||p.category}\n${priceStr}\nPratap Fashion, Virar (West)\nKalu Singh: 7770091410`;
+
+  try {
+    if (p.images && p.images.length && navigator.canShare) {
+      const res = await fetch(p.images[0]);
+      const blob = await res.blob();
+      const ext = blob.type.split('/')[1] || 'jpg';
+      const file = new File([blob], p.design + '.' + ext, { type: blob.type });
+      if (navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: p.design, text });
+        return;
+      }
+    }
+    if (navigator.share) {
+      await navigator.share({ title: p.design, text });
+      return;
+    }
+    throw new Error('no-share-api');
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // user cancelled share sheet, do nothing
+    // Fallback: download the image and copy details to clipboard
+    if (p.images && p.images.length) {
+      const a = document.createElement('a');
+      a.href = p.images[0];
+      a.download = p.design + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    try { await navigator.clipboard.writeText(text); toast('✓ Image downloaded & details copied'); }
+    catch(err) { toast('✓ Image downloaded'); }
+  }
+}
+
+function openFullImg(src) {
+  const ov = document.createElement('div');
+  ov.className = 'zoom-overlay';
+
+  const stage = document.createElement('div');
+  stage.className = 'zoom-stage';
+
+  const img = document.createElement('img');
+  img.src = src;
+  img.draggable = false;
+  stage.appendChild(img);
+  ov.appendChild(stage);
+
+  const hint = document.createElement('div');
+  hint.className = 'zoom-hint';
+  hint.textContent = 'Pinch, scroll or double-tap to zoom';
+  ov.appendChild(hint);
+
+  const controls = document.createElement('div');
+  controls.className = 'zoom-controls';
+  const btnOut = document.createElement('button'); btnOut.className='zoom-btn'; btnOut.textContent='−';
+  const btnReset = document.createElement('button'); btnReset.className='zoom-btn'; btnReset.textContent='⟲'; btnReset.style.fontSize='16px';
+  const btnIn = document.createElement('button'); btnIn.className='zoom-btn'; btnIn.textContent='+';
+  controls.appendChild(btnOut); controls.appendChild(btnReset); controls.appendChild(btnIn);
+  ov.appendChild(controls);
+
+  const x = document.createElement('button');
+  x.className = 'zoom-close';
+  x.textContent = '✕';
+  ov.appendChild(x);
+
+  document.body.appendChild(ov);
+  document.body.style.overflow = 'hidden';
+
+  // ===== Zoom/Pan state =====
+  let scale = 1, tx = 0, ty = 0;
+  const MIN_SCALE = 1, MAX_SCALE = 5;
+  let stageRect = null;
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function applyTransform() {
+    // Constrain translation so image can't be dragged fully off-screen
+    if (stageRect) {
+      const imgW = img.clientWidth * scale, imgH = img.clientHeight * scale;
+      const overX = Math.max(0, (imgW - stageRect.width) / 2);
+      const overY = Math.max(0, (imgH - stageRect.height) / 2);
+      tx = clamp(tx, -overX, overX);
+      ty = clamp(ty, -overY, overY);
+    }
+    img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    img.style.transformOrigin = 'center center';
+  }
+
+  function setScale(newScale) {
+    scale = clamp(newScale, MIN_SCALE, MAX_SCALE);
+    if (scale === MIN_SCALE) { tx = 0; ty = 0; }
+    applyTransform();
+  }
+
+  img.addEventListener('load', () => { stageRect = stage.getBoundingClientRect(); });
+  window.addEventListener('resize', () => { stageRect = stage.getBoundingClientRect(); });
+  stageRect = stage.getBoundingClientRect();
+
+  function closeViewer() {
+    document.body.style.overflow = '';
+    ov.remove();
+  }
+  x.addEventListener('click', e => { e.stopPropagation(); closeViewer(); });
+  btnIn.addEventListener('click', e => { e.stopPropagation(); setScale(scale + 0.6); });
+  btnOut.addEventListener('click', e => { e.stopPropagation(); setScale(scale - 0.6); });
+  btnReset.addEventListener('click', e => { e.stopPropagation(); setScale(1); });
+
+  ov.addEventListener('click', function(e) { if (e.target === ov || e.target === stage) closeViewer(); });
+
+  // ===== Mouse wheel zoom (desktop) =====
+  stage.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? -0.25 : 0.25;
+    setScale(scale + delta);
+  }, { passive: false });
+
+  // ===== Double-click / double-tap to toggle zoom =====
+  let lastTap = 0;
+  function handleDoubleTap(e) {
+    const now = Date.now();
+    if (now - lastTap < 320) {
+      setScale(scale > 1 ? 1 : 2.5);
+    }
+    lastTap = now;
+  }
+  stage.addEventListener('dblclick', () => setScale(scale > 1 ? 1 : 2.5));
+
+  // ===== Touch: pinch to zoom + drag to pan =====
+  let touchStartDist = 0, touchStartScale = 1;
+  let dragging = false, dragStartX = 0, dragStartY = 0, dragOrigTx = 0, dragOrigTy = 0;
+
+  function dist(t1, t2) {
+    return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+  }
+
+  stage.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 2) {
+      touchStartDist = dist(e.touches[0], e.touches[1]);
+      touchStartScale = scale;
+    } else if (e.touches.length === 1) {
+      handleDoubleTap(e);
+      dragging = true;
+      dragStartX = e.touches[0].clientX; dragStartY = e.touches[0].clientY;
+      dragOrigTx = tx; dragOrigTy = ty;
+    }
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', function(e) {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const d = dist(e.touches[0], e.touches[1]);
+      const factor = d / (touchStartDist || d);
+      setScale(touchStartScale * factor);
+    } else if (e.touches.length === 1 && dragging && scale > 1) {
+      e.preventDefault();
+      tx = dragOrigTx + (e.touches[0].clientX - dragStartX);
+      ty = dragOrigTy + (e.touches[0].clientY - dragStartY);
+      applyTransform();
+    }
+  }, { passive: false });
+
+  stage.addEventListener('touchend', function(e) {
+    if (e.touches.length === 0) dragging = false;
+  }, { passive: true });
+
+  // ===== Mouse drag to pan (desktop, when zoomed) =====
+  let mouseDown = false;
+  stage.addEventListener('mousedown', function(e) {
+    if (scale <= 1) return;
+    mouseDown = true;
+    dragStartX = e.clientX; dragStartY = e.clientY;
+    dragOrigTx = tx; dragOrigTy = ty;
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', function(e) {
+    if (!mouseDown) return;
+    tx = dragOrigTx + (e.clientX - dragStartX);
+    ty = dragOrigTy + (e.clientY - dragStartY);
+    applyTransform();
+  });
+  window.addEventListener('mouseup', function() { mouseDown = false; });
+
+  // ===== Escape key closes =====
+  function escHandler(e) { if (e.key === 'Escape') { closeViewer(); document.removeEventListener('keydown', escHandler); } }
+  document.addEventListener('keydown', escHandler);
+}
+
+// ===== IMAGE UPLOAD =====
+function handleImgUpload(input) {
+  Array.from(input.files).forEach(file => {
+    const r = new FileReader();
+    r.onload = e => { editingImages.push(e.target.result); renderImgPreviews(); };
+    r.readAsDataURL(file);
+  });
+  input.value = '';
+}
+function renderImgPreviews() {
+  document.getElementById('imgPreview').innerHTML = editingImages.map((src,i) =>
+    `<div class="img-preview-item"><img src="${src}"><button class="img-remove" onclick="removeImg(${i})">✕</button></div>`
+  ).join('');
+}
+function removeImg(i) { editingImages.splice(i,1); renderImgPreviews(); }
+
+// ===== COLOUR TAGS =====
+function addColorTag() {
+  const hex = document.getElementById('colorPicker').value;
+  const name = document.getElementById('colorName').value.trim();
+  if (!name) { toast('Enter a colour name'); return; }
+  colorTags.push({ hex, name });
+  document.getElementById('colorName').value = '';
+  renderColorTags();
+}
+function renderColorTags() {
+  document.getElementById('colorTagsContainer').innerHTML = colorTags.map((c,i) =>
+    `<div class="color-tag"><div class="swatch" style="background:${c.hex}"></div><span>${c.name}</span><button class="remove" onclick="removeColor(${i})">×</button></div>`
+  ).join('');
+}
+function removeColor(i) { colorTags.splice(i,1); renderColorTags(); }
+
+// ===== SAVE PRODUCT =====
+function saveProduct() {
+  const design = document.getElementById('f_design').value.trim();
+  if (!design) { toast('Design No. is required'); return; }
+  if (!selectedCategory) { toast('Please select a category'); return; }
+
+  const cat = getCategoryDef(selectedCategory);
+
+  let price, turbanPrice, shawlPrice, costPrice, turbanCost, shawlCost;
+  if (cat && cat.isSet) {
+    turbanPrice = parseFloat(document.getElementById('f_turbanPrice').value) || 0;
+    shawlPrice = parseFloat(document.getElementById('f_shawlPrice').value) || 0;
+    price = turbanPrice + shawlPrice;
+    turbanCost = parseFloat(document.getElementById('f_turbanCost').value) || 0;
+    shawlCost = parseFloat(document.getElementById('f_shawlCost').value) || 0;
+    costPrice = turbanCost + shawlCost;
+  } else {
+    const priceEl = document.getElementById('f_price');
+    price = priceEl ? (parseFloat(priceEl.value) || 0) : 0;
+    const costEl = document.getElementById('f_costPrice');
+    costPrice = costEl ? (parseFloat(costEl.value) || 0) : 0;
+    turbanPrice = undefined; shawlPrice = undefined; turbanCost = undefined; shawlCost = undefined;
+  }
+
+  const customFields = {};
+  if (cat && cat.fields) {
+    cat.fields.forEach(f => {
+      const el = document.getElementById('cf_'+f.key);
+      if (el) customFields[f.key] = el.value.trim();
+    });
+  }
+
+  let stock, turbanStock, shawlStock, alertAt, alertAtTurban, alertAtShawl;
+  if (cat && cat.isSet) {
+    turbanStock = parseInt(document.getElementById('f_turbanStock').value) || 0;
+    shawlStock = parseInt(document.getElementById('f_shawlStock').value) || 0;
+    stock = turbanStock + shawlStock; // combined total, kept in sync for filters/sorting/badges
+    alertAtTurban = parseInt(document.getElementById('f_alertTurban').value) || 5;
+    alertAtShawl = parseInt(document.getElementById('f_alertShawl').value) || 5;
+    alertAt = Math.min(alertAtTurban, alertAtShawl);
+  } else {
+    stock = parseInt(document.getElementById('f_stock').value) || 0;
+    turbanStock = undefined; shawlStock = undefined;
+    alertAt = parseInt(document.getElementById('f_alert').value) || 5;
+    alertAtTurban = undefined; alertAtShawl = undefined;
+  }
+
+  const product = {
+    id: editingId || 'p_'+Date.now(),
+    design,
+    category: selectedCategory,
+    name: document.getElementById('f_name').value.trim(),
+    price,
+    turbanPrice,
+    shawlPrice,
+    costPrice,
+    turbanCost,
+    shawlCost,
+    customFields,
+    colors: [...colorTags],
+    stock,
+    turbanStock,
+    shawlStock,
+    alertAt,
+    alertAtTurban,
+    alertAtShawl,
+    notes: document.getElementById('f_notes').value.trim(),
+    images: [...editingImages],
+    createdAt: editingId ? undefined : Date.now()
+  };
+
+  if (editingId) {
+    const idx = DB.products.findIndex(p => p.id === editingId);
+    if (idx > -1) DB.products[idx] = { ...DB.products[idx], ...product };
+  } else {
+    DB.products.push(product);
+  }
+
+  save();
+  toast(editingId ? '✓ Item updated!' : '✓ Item saved!');
+  editingId = null;
+  switchView('catalogue');
+}
+
+function clearForm() {
+  ['f_design','f_name','f_alert','f_notes','f_stock','f_turbanStock','f_shawlStock','f_alertTurban','f_alertShawl'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('f_alert').value = 5;
+  document.getElementById('f_alertTurban').value = 5;
+  document.getElementById('f_alertShawl').value = 5;
+  editingImages = []; colorTags = []; editingId = null; selectedCategory = null;
+  renderImgPreviews(); renderColorTags(); renderCatSelectGrid();
+  document.getElementById('dynamicFieldsSection').style.display = 'none';
+  toggleStockFieldsUI();
+}
+
+function editProduct(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  closeModal('detailModal');
+  switchView('add-product'); // this calls clearForm() which resets editingId to null
+  document.getElementById('formTitle').textContent = 'Edit Item';
+  setTimeout(() => {
+    editingId = id; // set AFTER clearForm() has already run inside switchView
+    document.getElementById('f_design').value = p.design||'';
+    document.getElementById('f_name').value = p.name||'';
+    document.getElementById('f_stock').value = p.stock||0;
+    document.getElementById('f_turbanStock').value = p.turbanStock||0;
+    document.getElementById('f_shawlStock').value = p.shawlStock||0;
+    document.getElementById('f_alert').value = p.alertAt||5;
+    document.getElementById('f_alertTurban').value = p.alertAtTurban||5;
+    document.getElementById('f_alertShawl').value = p.alertAtShawl||5;
+    document.getElementById('f_notes').value = p.notes||'';
+    selectedCategory = p.category;
+    renderCatSelectGrid();
+    renderDynamicFields();
+    toggleStockFieldsUI();
+    setTimeout(() => {
+      const cat = getCategoryDef(p.category);
+      if (cat && cat.isSet) {
+        const tEl = document.getElementById('f_turbanPrice'); if (tEl) tEl.value = p.turbanPrice||'';
+        const sEl = document.getElementById('f_shawlPrice'); if (sEl) sEl.value = p.shawlPrice||'';
+        const tcEl = document.getElementById('f_turbanCost'); if (tcEl) tcEl.value = p.turbanCost||'';
+        const scEl = document.getElementById('f_shawlCost'); if (scEl) scEl.value = p.shawlCost||'';
+      } else {
+        const priceEl = document.getElementById('f_price');
+        if (priceEl) priceEl.value = p.price||'';
+        const costEl = document.getElementById('f_costPrice');
+        if (costEl) costEl.value = p.costPrice||'';
+      }
+      if (cat && cat.fields) {
+        cat.fields.forEach(f => {
+          const el = document.getElementById('cf_'+f.key);
+          if (el && p.customFields) el.value = p.customFields[f.key] || '';
+        });
+      }
+      updateProfitPreview();
+    }, 50);
+    editingImages = [...(p.images||[])];
+    colorTags = [...(p.colors||[])];
+    renderImgPreviews(); renderColorTags();
+  }, 80);
+}
+
+// ===== BULK ADD =====
+let bulkRows = [];
+
+function renderBulkCategorySelect() {
+  const sel = document.getElementById('bulk_category');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">Select category…</option>' +
+    DB.categories.map(c => `<option value="${c.name.replace(/"/g,'&quot;')}">${c.name}${c.isSet ? ' (Turban+Shawl Set)' : ''}</option>`).join('');
+}
+
+function onBulkCategoryChange() {
+  bulkRows = [];
+  addBulkRow(3);
+}
+
+function addBulkRow(n) {
+  const catName = document.getElementById('bulk_category').value;
+  if (!catName) { toast('Select a category first'); return; }
+  for (let i = 0; i < n; i++) {
+    bulkRows.push({
+      id: 'b'+Date.now()+Math.floor(Math.random()*100000),
+      design:'', name:'', price:'', turbanPrice:'', shawlPrice:'',
+      stock:'', turbanStock:'', shawlStock:'',
+      costPrice:'', turbanCost:'', shawlCost:''
+    });
+  }
+  renderBulkTable();
+}
+
+function removeBulkRow(id) { bulkRows = bulkRows.filter(r => r.id !== id); renderBulkTable(); }
+function updateBulkRow(id, key, val) { const r = bulkRows.find(x => x.id === id); if (r) r[key] = val; }
+
+function renderBulkTable() {
+  const catName = document.getElementById('bulk_category').value;
+  const cat = getCategoryDef(catName);
+  const container = document.getElementById('bulkTableContainer');
+  if (!catName) { container.innerHTML = ''; return; }
+  if (!bulkRows.length) {
+    container.innerHTML = '<div style="font-family:sans-serif;font-size:12px;color:var(--text-light);padding:6px 0">No rows yet — tap "+ Add Row" to begin.</div>';
+    return;
+  }
+  const isSet = !!(cat && cat.isSet);
+  container.innerHTML = bulkRows.map((r,i) => `
+    <div style="background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius-sm);padding:10px;margin-bottom:9px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+        <span style="font-family:sans-serif;font-size:11px;font-weight:700;color:var(--maroon)">Row ${i+1}</span>
+        <button class="field-def-remove" onclick="removeBulkRow('${r.id}')">✕</button>
+      </div>
+      <div class="form-row" style="margin-bottom:7px">
+        <input class="form-input" placeholder="Design No.*" value="${r.design}" oninput="updateBulkRow('${r.id}','design',this.value)">
+        <input class="form-input" placeholder="Item Name (optional)" value="${r.name}" oninput="updateBulkRow('${r.id}','name',this.value)">
+      </div>
+      ${isSet ? `
+      <div class="form-row" style="margin-bottom:7px">
+        <input class="form-input" type="number" placeholder="Turban Stock" value="${r.turbanStock}" oninput="updateBulkRow('${r.id}','turbanStock',this.value)">
+        <input class="form-input" type="number" placeholder="Shawl Stock" value="${r.shawlStock}" oninput="updateBulkRow('${r.id}','shawlStock',this.value)">
+      </div>
+      <div class="form-row" style="margin-bottom:7px">
+        <input class="form-input" type="number" placeholder="Turban Price ₹" value="${r.turbanPrice}" oninput="updateBulkRow('${r.id}','turbanPrice',this.value)">
+        <input class="form-input" type="number" placeholder="Shawl Price ₹" value="${r.shawlPrice}" oninput="updateBulkRow('${r.id}','shawlPrice',this.value)">
+      </div>
+      <div class="form-row">
+        <input class="form-input" type="number" placeholder="Turban Cost ₹ (optional)" value="${r.turbanCost}" oninput="updateBulkRow('${r.id}','turbanCost',this.value)">
+        <input class="form-input" type="number" placeholder="Shawl Cost ₹ (optional)" value="${r.shawlCost}" oninput="updateBulkRow('${r.id}','shawlCost',this.value)">
+      </div>` : `
+      <div class="form-row" style="margin-bottom:7px">
+        <input class="form-input" type="number" placeholder="Stock (pcs)" value="${r.stock}" oninput="updateBulkRow('${r.id}','stock',this.value)">
+        <input class="form-input" type="number" placeholder="Price ₹" value="${r.price}" oninput="updateBulkRow('${r.id}','price',this.value)">
+      </div>
+      <div class="form-row">
+        <input class="form-input" type="number" placeholder="Cost Price ₹ (optional)" value="${r.costPrice}" oninput="updateBulkRow('${r.id}','costPrice',this.value)">
+        <div></div>
+      </div>`}
+    </div>
+  `).join('');
+}
+
+function saveBulkRows() {
+  const catName = document.getElementById('bulk_category').value;
+  if (!catName) { toast('Select a category first'); return; }
+  const cat = getCategoryDef(catName);
+  const isSet = !!(cat && cat.isSet);
+  let saved = 0;
+
+  bulkRows.forEach(r => {
+    if (!r.design || !r.design.trim()) return;
+    let price, turbanPrice, shawlPrice, costPrice, turbanCost, shawlCost, stock, turbanStock, shawlStock;
+    if (isSet) {
+      turbanPrice = parseFloat(r.turbanPrice) || 0;
+      shawlPrice = parseFloat(r.shawlPrice) || 0;
+      price = turbanPrice + shawlPrice;
+      turbanCost = parseFloat(r.turbanCost) || 0;
+      shawlCost = parseFloat(r.shawlCost) || 0;
+      costPrice = turbanCost + shawlCost;
+      turbanStock = parseInt(r.turbanStock) || 0;
+      shawlStock = parseInt(r.shawlStock) || 0;
+      stock = turbanStock + shawlStock;
+    } else {
+      price = parseFloat(r.price) || 0;
+      costPrice = parseFloat(r.costPrice) || 0;
+      turbanPrice = undefined; shawlPrice = undefined; turbanCost = undefined; shawlCost = undefined;
+      stock = parseInt(r.stock) || 0;
+      turbanStock = undefined; shawlStock = undefined;
+    }
+    DB.products.push({
+      id: 'p_'+Date.now()+'_'+Math.floor(Math.random()*100000),
+      design: r.design.trim(),
+      category: catName,
+      name: (r.name||'').trim(),
+      price, turbanPrice, shawlPrice, costPrice, turbanCost, shawlCost,
+      customFields: {},
+      colors: [],
+      stock, turbanStock, shawlStock,
+      alertAt: 5,
+      alertAtTurban: isSet ? 5 : undefined,
+      alertAtShawl: isSet ? 5 : undefined,
+      notes: '',
+      images: [],
+      createdAt: Date.now()
+    });
+    saved++;
+  });
+
+  if (!saved) { toast('⚠ Enter at least one Design No.'); return; }
+  save();
+  toast('✓ ' + saved + ' item(s) added to ' + catName);
+  bulkRows = [];
+  document.getElementById('bulk_category').value = '';
+  renderBulkTable();
+  switchView('catalogue');
+}
+
+function confirmDeleteProduct(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('detailModal').classList.remove('open');
+  const ov = document.createElement('div');
+  ov.className = 'modal-overlay open';
+  ov.style.zIndex = 400;
+  ov.innerHTML = `<div class="modal" style="max-width:360px">
+    <div class="modal-header">
+      <div class="modal-title">⚠ Confirm Delete</div>
+      <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-family:sans-serif;font-size:14px;color:var(--text-dark);margin-bottom:16px">
+        Are you sure you want to permanently delete <strong>${p.design}${p.name ? ' — '+p.name : ''}</strong>? This cannot be undone.
+      </p>
+      <div style="display:flex;gap:9px">
+        <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="this.closest('.modal-overlay').remove()">Cancel</button>
+        <button class="btn btn-danger" style="flex:1;justify-content:center" onclick="deleteProduct('${id}');this.closest('.modal-overlay').remove()">Delete</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+}
+
+function deleteProduct(id) {
+  DB.products = DB.products.filter(p => p.id !== id);
+  const ok = save();
+  closeModal('detailModal');
+  toast(ok ? '✓ Item deleted' : '⚠ Delete may not have saved');
+  renderCatalogue();
+}
+
+// ===== ARCHIVE (fabric out of stock) =====
+function archiveProduct(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  p.archived = true;
+  p.archivedAt = Date.now();
+  save();
+  closeModal('detailModal');
+  toast('📦 Moved to Archived — fabric out of stock');
+  renderCatalogue();
+}
+function unarchiveProduct(id) {
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  p.archived = false;
+  save();
+  closeModal('detailModal');
+  toast('♻ Unarchived — item is back in the catalogue');
+  renderCatalogue();
+  if (document.getElementById('view-archived').classList.contains('active')) renderArchivedList();
+}
+
+function renderArchivedList() {
+  const container = document.getElementById('archivedList');
+  const items = DB.products.filter(p => p.archived)
+    .sort((a,b) => (b.archivedAt||0) - (a.archivedAt||0));
+
+  if (!items.length) {
+    container.innerHTML = '<div style="font-family:sans-serif;font-size:12.5px;color:var(--text-light);padding:20px 0;text-align:center">No archived items right now. Items you archive when fabric runs out will show up here.</div>';
+    return;
+  }
+
+  container.innerHTML = items.map(p => {
+    const thumb = (p.images && p.images[0])
+      ? `<img src="${p.images[0]}" style="width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0">`
+      : `<div style="width:52px;height:52px;border-radius:8px;background:var(--cream-dark);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">🏮</div>`;
+    const when = p.archivedAt ? new Date(p.archivedAt).toLocaleDateString('en-IN', {day:'2-digit',month:'short',year:'numeric'}) : '';
+    return `<div class="report-row" style="align-items:center">
+      <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
+        ${thumb}
+        <div style="min-width:0">
+          <div class="r-main" style="cursor:pointer" onclick="openDetail('${p.id}')">${p.design}${p.name?' — '+p.name:''}</div>
+          <div class="r-sub">${p.category||''}${when?' · Archived '+when:''}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0">
+        <button class="btn btn-primary btn-sm" onclick="requestAccess(unarchiveProduct,'${p.id}')">♻ Unarchive</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ===== ADD QTY =====
+function openAddQty(id) {
+  addQtyTargetId = id;
+  const p = DB.products.find(x => x.id === id);
+  if (!p) return;
+  const cat = getCategoryDef(p.category);
+  const isSet = !!(cat && cat.isSet);
+  const currentLabel = isSet
+    ? '  (Current — Turban: '+(p.turbanStock||0)+' pcs · Shawl: '+(p.shawlStock||0)+' pcs)'
+    : '  (Current: '+p.stock+' pcs)';
+  document.getElementById('aqItemName').textContent = p.design + (p.name ? ' — '+p.name : '') + currentLabel;
+  document.getElementById('aqNormalRow').style.display = isSet ? 'none' : 'grid';
+  document.getElementById('aqSetRow').style.display = isSet ? 'block' : 'none';
+  document.getElementById('aq_qty').value = '';
+  document.getElementById('aq_turbanQty').value = '';
+  document.getElementById('aq_shawlQty').value = '';
+  document.getElementById('aq_notes').value = '';
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('aq_date').value = today;
+  document.getElementById('aq_date_set').value = today;
+  openModal('addQtyModal');
+}
+function addQty() {
+  const p = DB.products.find(x => x.id === addQtyTargetId);
+  if (!p) return;
+  const cat = getCategoryDef(p.category);
+
+  if (cat && cat.isSet) {
+    const tQty = parseInt(document.getElementById('aq_turbanQty').value) || 0;
+    const sQty = parseInt(document.getElementById('aq_shawlQty').value) || 0;
+    if (!tQty && !sQty) { toast('Enter turban and/or shawl quantity'); return; }
+    p.turbanStock = (p.turbanStock||0) + tQty;
+    p.shawlStock = (p.shawlStock||0) + sQty;
+    p.stock = p.turbanStock + p.shawlStock;
+    save(); closeModal('addQtyModal');
+    toast('✓ Added — Turban +'+tQty+', Shawl +'+sQty);
+  } else {
+    const qty = parseInt(document.getElementById('aq_qty').value);
+    if (!qty || qty < 1) { toast('Enter valid quantity'); return; }
+    p.stock = (p.stock||0) + qty;
+    save(); closeModal('addQtyModal');
+    toast('✓ Added '+qty+' pcs · New total: '+p.stock+' pcs');
+  }
+}
+
+// ===== SALES =====
+let saleMode = 'both'; // 'turban' | 'shawl' | 'both' — for Turban+Shawl Set items
+
+function openSaleModal() {
+  const sel = document.getElementById('s_product');
+  sel.innerHTML = '<option value="">— Select item —</option>' +
+    DB.products.filter(p => !p.archived).sort((a,b)=>a.design.localeCompare(b.design)).map(p =>
+      `<option value="${p.id}">${p.design} — ${p.name||p.category} (${p.stock||0} pcs)</option>`
+    ).join('');
+  document.getElementById('s_date').value = new Date().toISOString().split('T')[0];
+  ['s_qty','s_price','s_color','s_customer','s_notes'].forEach(id => { document.getElementById(id).value=''; });
+  saleMode = 'both';
+  document.getElementById('saleSetModeGroup').style.display = 'none';
+  openModal('saleModal');
+}
+function openSaleModalFor(id) { openSaleModal(); setTimeout(()=>{ document.getElementById('s_product').value=id; onSaleProductChange(); },80); }
+
+function onSaleProductChange() {
+  const pid = document.getElementById('s_product').value;
+  const p = DB.products.find(x => x.id === pid);
+  const group = document.getElementById('saleSetModeGroup');
+  if (!p) { group.style.display = 'none'; return; }
+  const cat = getCategoryDef(p.category);
+  if (cat && cat.isSet) {
+    group.style.display = 'block';
+    saleMode = 'both';
+    updateSaleModeUI(p);
+  } else {
+    group.style.display = 'none';
+  }
+}
+function setSaleMode(mode) {
+  saleMode = mode;
+  const pid = document.getElementById('s_product').value;
+  const p = DB.products.find(x => x.id === pid);
+  updateSaleModeUI(p);
+}
+function updateSaleModeUI(p) {
+  ['turban','shawl','both'].forEach(m => document.getElementById('saleMode_'+m).classList.toggle('selected', saleMode===m));
+  if (!p) return;
+  const t = p.turbanStock||0, s = p.shawlStock||0;
+  const avail = saleMode === 'turban' ? t : saleMode === 'shawl' ? s : Math.min(t, s);
+  document.getElementById('saleModeStockNote').textContent =
+    saleMode === 'both'
+      ? `Turban: ${t} pcs · Shawl: ${s} pcs available · Sets sellable: ${avail}`
+      : (saleMode === 'turban' ? `Turban stock available: ${t} pcs` : `Shawl stock available: ${s} pcs`);
+}
+
+function recordSale() {
+  const pid = document.getElementById('s_product').value;
+  const qty = parseInt(document.getElementById('s_qty').value);
+  const price = parseFloat(document.getElementById('s_price').value);
+  if (!pid||!qty||!price) { toast('Fill required fields'); return; }
+  const p = DB.products.find(x=>x.id===pid);
+  if (!p) return;
+
+  const cat = getCategoryDef(p.category);
+  let saleLabel = '';
+  if (cat && cat.isSet) {
+    const t = p.turbanStock||0, s = p.shawlStock||0;
+    if (saleMode === 'turban') {
+      if (qty > t) { toast('⚠ Only '+t+' turban(s) in stock'); return; }
+      p.turbanStock = t - qty;
+      saleLabel = 'Turban only';
+    } else if (saleMode === 'shawl') {
+      if (qty > s) { toast('⚠ Only '+s+' shawl(s) in stock'); return; }
+      p.shawlStock = s - qty;
+      saleLabel = 'Shawl only';
+    } else {
+      if (qty > t || qty > s) { toast('⚠ Only '+Math.min(t,s)+' full set(s) available'); return; }
+      p.turbanStock = t - qty;
+      p.shawlStock = s - qty;
+      saleLabel = 'Set (Turban+Shawl)';
+    }
+    p.stock = (p.turbanStock||0) + (p.shawlStock||0);
+  } else {
+    if (qty > p.stock) { toast('⚠ Only '+p.stock+' in stock'); return; }
+    p.stock -= qty;
+  }
+
+  const unitCost = cat && cat.isSet
+    ? (saleMode === 'turban' ? Number(p.turbanCost||0) : saleMode === 'shawl' ? Number(p.shawlCost||0) : Number(p.turbanCost||0)+Number(p.shawlCost||0))
+    : Number(p.costPrice||0);
+
+  DB.sales.push({
+    id:'s_'+Date.now(), productId:pid, design:p.design,
+    productName:p.name||p.category, qty, price, total:qty*price,
+    costAtSale: unitCost,
+    saleType: saleLabel || undefined,
+    color:document.getElementById('s_color').value.trim(),
+    customer:document.getElementById('s_customer').value.trim(),
+    notes:document.getElementById('s_notes').value.trim(),
+    date:document.getElementById('s_date').value||new Date().toISOString().split('T')[0]
+  });
+  save(); closeModal('saleModal'); toast('✓ Sale recorded!');
+}
+
+// ===== MODAL HELPERS =====
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', function(e){ if(e.target===this) closeModal(this.id); });
+});
+
+// ===== BACKUP / RESTORE =====
+function checkStorageAvailable() {
+  try {
+    const t = '__pf_test__';
+    localStorage.setItem(t, '1');
+    localStorage.removeItem(t);
+    return true;
+  } catch(e) {
+    return false;
+  }
+}
+
+function exportBackup() {
+  const dataStr = JSON.stringify(DB, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pratap-fashion-backup-' + new Date().toISOString().split('T')[0] + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  try { localStorage.setItem('pf_last_backup_at', String(Date.now())); } catch(e) {}
+  const modal = document.getElementById('backupReminderModal');
+  if (modal) modal.remove();
+  toast('✓ Backup downloaded');
+}
+
+// ===== BACKUP REMINDER (every 3 days) =====
+const BACKUP_REMINDER_DAYS = 3;
+function checkBackupReminder() {
+  if (userRole !== 'admin') return;
+  if (!DB.products.length && !DB.categories.length) return; // nothing to protect yet
+  try {
+    const snoozeUntil = parseInt(localStorage.getItem('pf_backup_snooze_until') || '0');
+    const now = Date.now();
+    if (snoozeUntil && now < snoozeUntil) return;
+    const lastTime = parseInt(localStorage.getItem('pf_last_backup_at') || '0');
+    const daysSince = lastTime ? (now - lastTime) / 86400000 : Infinity;
+    if (!lastTime || daysSince >= BACKUP_REMINDER_DAYS) {
+      showBackupReminder(daysSince, !lastTime);
+    }
+  } catch(e) {}
+}
+function showBackupReminder(daysSince, never) {
+  if (document.getElementById('backupReminderModal')) return;
+  const msg = never
+    ? "You haven't backed up your data yet. A backup file protects your entire catalogue, prices, stock and costing in case this device or browser ever loses its saved data — this can happen if the file is reopened from a different location (e.g. re-shared via WhatsApp) or the browser clears storage."
+    : `It's been ${Math.floor(daysSince)} day(s) since your last backup. Please download a fresh backup now to keep your data safe.`;
+  const ov = document.createElement('div');
+  ov.id = 'backupReminderModal';
+  ov.className = 'modal-overlay open';
+  ov.style.zIndex = 600;
+  ov.innerHTML = `<div class="modal" style="max-width:370px">
+    <div class="modal-header">
+      <div class="modal-title">💾 Backup Reminder</div>
+      <button class="modal-close" onclick="snoozeBackupReminder()">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-family:sans-serif;font-size:13px;color:var(--text-dark);margin-bottom:14px;line-height:1.6">${msg}</p>
+      <div style="display:flex;gap:9px">
+        <button class="btn btn-outline" style="flex:1;justify-content:center" onclick="snoozeBackupReminder()">Remind Tomorrow</button>
+        <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="exportBackup()">⬇ Backup Now</button>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+}
+function snoozeBackupReminder() {
+  try { localStorage.setItem('pf_backup_snooze_until', String(Date.now() + 24*3600*1000)); } catch(e) {}
+  const m = document.getElementById('backupReminderModal');
+  if (m) m.remove();
+}
+
+function handleRestoreClick(input) {
+  const file = input;
+  requestAccess(() => importBackup(file));
+}
+
+function importBackup(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data && Array.isArray(data.products)) {
+        DB = data;
+        if (!DB.categories) DB.categories = [];
+        save();
+        toast('✓ Backup restored — ' + DB.products.length + ' items loaded');
+        renderCatalogue();
+      } else {
+        toast('⚠ Invalid backup file');
+      }
+    } catch(err) {
+      toast('⚠ Could not read backup file');
+    }
+  };
+  reader.readAsText(file);
+  input.value = '';
+}
+
+// ===== INIT =====
+function checkStorageAvailable() {
+  try {
+    localStorage.setItem('__pf_test__', '1');
+    const ok = localStorage.getItem('__pf_test__') === '1';
+    localStorage.removeItem('__pf_test__');
+    return ok;
+  } catch(e) {
+    return false;
+  }
+}
+
+function showStorageWarning() {
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:999;background:#c0392b;color:white;font-family:sans-serif;font-size:12px;padding:10px 14px;text-align:center;line-height:1.5';
+  banner.innerHTML = '⚠ Data cannot be saved in this browser session.<br>Open as a regular tab (not incognito/private) or use Backup & Restore to preserve your data.<br><button onclick="this.parentElement.remove()" style="background:rgba(255,255,255,0.2);border:none;color:white;padding:3px 10px;border-radius:10px;margin-top:4px;cursor:pointer">Dismiss</button>';
+  document.body.appendChild(banner);
+}
+
+const storageOK = checkStorageAvailable();
+if (!storageOK) {
+  showStorageWarning();
+} else {
+  // Write-verify: save a timestamp, read it back immediately
+  try {
+    const testKey = 'pf_verify';
+    const testVal = 'v_' + Date.now();
+    localStorage.setItem(testKey, testVal);
+    const readBack = localStorage.getItem(testKey);
+    localStorage.removeItem(testKey);
+    if (readBack !== testVal) {
+      showStorageWarning();
+    }
+  } catch(e) {
+    showStorageWarning();
+  }
+}
+
+load();
+
+// After load, verify data is readable
+if (storageOK) {
+  try {
+    const raw = localStorage.getItem('pf_db3');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.products)) {
+        // Data is intact — all good
+      }
+    }
+  } catch(e) {
+    toast('⚠ Saved data could not be read — it may be corrupted');
+  }
+}
+
+updateStockFilterUI();
+renderCatalogue();
+applyRoleUI();
+
+// ===== BACKUP REMINDER TRIGGER =====
+if (userRole === 'admin') setTimeout(checkBackupReminder, 1400);
+setInterval(() => { checkBackupReminder(); }, 6 * 3600 * 1000);
+
+// ===== PWA: INSTALL PROMPT + SERVICE WORKER =====
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'none';
+  toast('✓ App installed');
+});
+function installApp() {
+  if (!deferredInstallPrompt) {
+    toast('Use your browser menu → "Add to Home Screen" / "Install App" to install');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  deferredInstallPrompt.userChoice.then(() => { deferredInstallPrompt = null; });
+}
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
